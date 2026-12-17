@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>신정욱 포트폴리오</title>
+<meta name="claude:search" content="AI를 다룰 줄 아는 프론트엔드 개발자 지망생의 취업용 개인 포트폴리오. 스크롤 대신 데이터 입력, 학습, 추론, 검증, 배포라는 AI 파이프라인 다섯 단계를 옆으로 넘기며 소개, 기술 스택, 프로젝트, 교육, 연락처를 본다. 흰 바탕과 검정, 콘크리트 회색, 노란 포인트의 건축 도면 같은 디자인으로, 상단 파이프라인 레일과 키보드, 휠, 스와이프로 이동하는 원페이지 인터랙티브 이력 사이트.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#f1f1ee);--mute:light-dark(#5b5b58,#a9a9a4);--con:light-dark(#d8d8d4,#2a2a28);--line:light-dark(#111,#e9e9e4);--y:#ffe600}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Hanken Grotesk","Noto Sans KR",system-ui,sans-serif;overflow:hidden;word-break:keep-all;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.08;font-weight:800}
+p{margin:0 0 12px;max-width:60ch}
+.note{font-size:13px;color:var(--mute)}
+.guess{background:var(--y);color:#111;padding:0 4px;font-size:13px;font-weight:500;white-space:nowrap}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.pad{padding-inline:max(4vw,16px,env(safe-area-inset-left,0px))}
+
+/* top: rail */
+header{display:flex;align-items:center;gap:24px;height:68px;border-bottom:1px solid var(--line);background:var(--bg);z-index:3}
+header b{font-size:18px;white-space:nowrap}
+.rail{flex:1;display:flex;align-items:center;position:relative;max-width:760px;margin-left:auto}
+.rail::before{content:"";position:absolute;left:12px;right:12px;top:50%;height:2px;background:var(--con)}
+.rail .fill{position:absolute;left:12px;top:50%;height:2px;background:var(--ink);width:0;transition:width .5s}
+.rail button{position:relative;flex:1;display:flex;align-items:center;gap:8px;min-height:44px;padding:0}
+.rail button:last-child{flex:none}
+.rail i{width:24px;height:24px;flex:none;border:2px solid var(--ink);background:var(--bg);border-radius:50%;transition:background .3s,transform .3s}
+.rail button.done i{background:var(--ink)}
+.rail button.on i{background:var(--y);transform:scale(1.25)}
+.rail span{background:var(--bg);padding-right:8px;font-size:14px;line-height:1.2;text-align:left}
+.rail small{display:block;font-size:12px;color:var(--mute)}
+.rail button.on span{font-weight:700}
+
+/* track */
+#track{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+#track::-webkit-scrollbar{display:none}
+.stage{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;padding-block:clamp(24px,4vw,56px);display:flex}
+.stage>.in{width:100%;max-width:1240px;margin:auto}
+.k{font-size:14px;color:var(--mute);margin-bottom:10px;display:flex;gap:10px;align-items:center}
+.k b{background:var(--ink);color:var(--bg);padding:1px 8px;font-weight:700}
+.stage h2{font-size:clamp(30px,4.4vw,52px);margin-bottom:18px}
+
+/* intro */
+.intro .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:center}
+.intro h1{font-size:clamp(56px,9vw,120px);letter-spacing:-.02em;line-height:.95;margin:4px 0 16px}
+.intro .sub{font-size:clamp(20px,2.2vw,26px);font-weight:700;line-height:1.3;margin-bottom:14px}
+.plan{background:var(--con);padding:clamp(12px,2vw,24px);margin:0}
+.plan svg{width:100%;height:auto;display:block}
+.plan svg text{font-family:"Hanken Grotesk","Noto Sans KR",sans-serif}
+.cta{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;background:var(--y);color:#111;font-weight:700;margin-top:10px}
+
+/* skills */
+.sk .in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,64px);align-items:start}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:28px}
+.groups h3{font-size:18px;margin-bottom:10px;padding-bottom:8px;border-bottom:2px solid var(--line)}
+.row{display:grid;grid-template-columns:8.6em minmax(0,1fr);gap:10px;align-items:center;margin:12px 0;font-size:15px}
+.bar{height:12px;background:var(--con)}
+.bar i{display:block;height:100%;width:0;background:var(--ink);transition:width .9s cubic-bezier(.2,.7,.2,1)}
+.bar i.hi{background:var(--y);box-shadow:inset 0 0 0 1px var(--ink)}
+.stage.on .bar i{width:var(--w)}
+.log{font:14px/1.7 "Hanken Grotesk","Noto Sans KR",sans-serif;background:var(--con);padding:14px 16px;margin-top:14px}
+.log div::before{content:"› ";font-weight:700}
+
+/* projects */
+.pj .in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,56px);align-items:start}
+.plist{display:grid;border-top:2px solid var(--line);margin-top:14px}
+.pj{padding-block:clamp(16px,2.4vw,40px)}.pj h2{font-size:clamp(30px,3.6vw,46px)}@media(min-width:1100px){.plist{grid-template-columns:1fr 1fr;column-gap:16px}}.pj h2{margin-bottom:12px}
+.dw{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.dw span{display:flex;gap:6px}.dw i{width:14px;height:14px;border-radius:50%;box-shadow:0 0 0 2px var(--pink)}.dw small{font-size:18px;font-weight:500;color:var(--mute)}
+.ptabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}.ptabs button{min-height:40px;padding:0 14px;border:2px solid var(--line);font-weight:700;font-size:15px}.ptabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.pdesc{font-size:15px;margin-bottom:8px}.role{font-size:15px;margin-bottom:6px}.pj .chips{margin:0}
+.big{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;font-weight:800;font-size:clamp(26px,3vw,36px);line-height:1.1}.big small{font-size:14px;font-weight:500;color:var(--mute);flex-basis:100%}
+.plist button{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;text-align:left;padding:6px 4px;border-bottom:1px solid var(--line);min-height:44px;font-size:15px;line-height:1.3}
+.plist button i{width:12px;height:12px;border:2px solid var(--ink);border-radius:50%}
+.plist button[aria-selected=true]{font-weight:700}
+.plist button[aria-selected=true] i{background:var(--y)}
+.plist small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.detail{border:2px solid var(--line);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.detail .fig{background:var(--con);display:grid;place-items:center;border-right:2px solid var(--line);min-height:240px;padding:16px}
+.detail .fig svg{width:100%;max-width:320px;height:auto}
+.detail .body{padding:clamp(18px,2.4vw,28px);display:flex;flex-direction:column;gap:10px}
+.detail h3{font-size:clamp(22px,2.4vw,30px)}
+.detail ul{margin:0;padding-left:18px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.chips span{font-size:13px;border:1px solid var(--line);padding:2px 8px}
+.meta{font-size:14px;color:var(--mute)}
+.detail.swap{animation:sw .35s}
+@keyframes sw{from{opacity:0;transform:translateY(8px)}}
+
+/* education: dark */
+.edu{background:#111;color:#f1f1ee}
+.edu .k{color:#bdbdb8}.edu .k b{background:var(--y);color:#111}
+.edu .note{color:#bdbdb8}
+.steps{list-style:none;margin:8px 0 0;padding:0}
+.steps li{display:grid;grid-template-columns:10em minmax(0,1fr);gap:18px;padding:20px 0;border-top:1px solid #555}
+.steps li:first-child{border-top:2px solid var(--y)}
+.steps li:last-child{border-bottom:1px solid #555}
+.steps time{font-weight:700;color:var(--y)}
+.steps strong{font-size:clamp(18px,1.8vw,22px)}
+
+/* contact: yellow */
+.ct{background:var(--y);color:#111}
+.ct .k{color:#111}.ct .k b{background:#111;color:var(--y)}
+.ct .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.ct h2{font-size:clamp(36px,6vw,76px)}
+.clist{border-top:3px solid #111}
+.clist div{display:grid;grid-template-columns:6em minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #111}
+.clist span{overflow-wrap:anywhere;font-weight:500}
+.clist button{min-height:44px;padding:0 14px;border:1.5px solid #111;font-size:14px}
+.clist button:hover{background:#111;color:var(--y)}
+
+/* bottom control */
+footer{display:flex;align-items:center;gap:14px;height:64px;border-top:1px solid var(--line);background:var(--bg)}
+.nav{width:44px;height:44px;border:2px solid var(--line);display:grid;place-items:center;font-size:20px;font-weight:700}
+.nav:disabled{opacity:.3;cursor:default}
+#count{font-weight:700;white-space:nowrap}
+#lbl{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hint{margin-left:auto;font-size:13px;color:var(--mute);white-space:nowrap}
+
+@media(max-width:900px){
+ .rail span{display:none}
+ .intro .in,.sk .in,.pj .in,.ct .in{grid-template-columns:minmax(0,1fr)}
+ .intro .plan{max-width:560px}
+ .hint{display:none}
+}
+@media(max-width:600px){
+ header b{font-size:16px}header{gap:14px}
+ .detail{grid-template-columns:minmax(0,1fr)}.detail .fig{border-right:0;border-bottom:2px solid var(--line);min-height:150px}
+ .steps li{grid-template-columns:minmax(0,1fr);gap:4px}
+ .clist div{grid-template-columns:minmax(0,1fr) auto}.clist small{grid-column:1/-1}
+}
+
+/* motion: reveal on stage enter */
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+.stage.on .in>*,.stage.on .in>div>*{animation:up .7s cubic-bezier(.2,.7,.2,1) both}
+.stage.on .in>*:nth-child(2),.stage.on .in>div>*:nth-child(2){animation-delay:.08s}
+.stage.on .in>*:nth-child(3),.stage.on .in>div>*:nth-child(3){animation-delay:.16s}
+.stage.on .in>div>*:nth-child(4){animation-delay:.24s}.stage.on .in>div>*:nth-child(5){animation-delay:.3s}.stage.on .in>div>*:nth-child(n+6){animation-delay:.36s}
+/* particle name */
+.intro h1{position:relative}
+.intro h1 canvas{position:absolute;left:-20px;top:-20px;pointer-events:none}
+.intro h1.px{color:transparent}
+/* project worlds */
+.pj{position:relative;--pbg:#f15f45;--pink:#111;background:var(--pbg);color:var(--pink);transition:background-color .6s;--ink:var(--pink);--line:var(--pink);--mute:color-mix(in srgb,var(--pink) 78%,transparent)}
+.pj .in{position:relative;z-index:1}
+.pj .k b,.ptabs button[aria-selected=true]{background:var(--pink);color:var(--pbg)}
+.pj .plist button[aria-selected=true] i{background:var(--pink)}
+.pj .guess{background:#ffe600;color:#111}
+.detail{background:#fff;color:#111;--bg:#fff;--con:#efeee9;--line:#111;--ink:#111;--mute:#5b5b58;box-shadow:12px 12px 0 color-mix(in srgb,var(--pink) 85%,transparent)}
+.wm{position:absolute;right:-.04em;bottom:-.18em;font-size:clamp(110px,22vw,340px);font-weight:800;line-height:1;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:2px var(--pink);opacity:.22;pointer-events:none;white-space:nowrap;z-index:0;transition:opacity .4s}
+.wm.sw{animation:wm .9s cubic-bezier(.2,.7,.2,1)}
+@keyframes wm{from{transform:translateX(12%);opacity:0}}
+
+/* 3D */
+.plan{position:relative}
+.plan .g3{display:none;width:100%;aspect-ratio:640/420;cursor:grab;touch-action:pan-y}
+.plan.is3d svg{display:none}.plan.is3d .g3{display:block}
+.plan .lb{position:absolute;left:0;top:0;pointer-events:none;font-weight:700;font-size:15px;line-height:1.2;text-align:center;transform:translate(-50%,0);white-space:nowrap;display:none}
+.plan.is3d .lb{display:block}
+.plan .lb small{display:block;font-weight:400;font-size:13px;opacity:.75}
+.plan .tip{position:absolute;right:12px;bottom:10px;font-size:13px;opacity:.7;display:none}.plan.is3d .tip{display:block}
+#track{perspective:1600px}
+.stage>.in{transform-style:preserve-3d;will-change:transform}
+.detail{transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s;transform-style:preserve-3d}
+.detail.tilt{transition:transform .08s linear,box-shadow .2s}
+.p3{position:absolute;right:max(2vw,8px);bottom:0;width:min(44vw,600px);height:46%;z-index:0;pointer-events:none;display:none}.p3.on{display:block}
+@media(max-width:900px){.p3{width:116px;height:116px;top:50px;bottom:auto;right:4px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="pad">
+  <b>신정욱</b>
+  <nav class="rail" id="rail" aria-label="단계 이동"><div class="fill" id="fill"></div></nav>
+</header>
+
+<main id="track">
+  <section class="stage intro pad" id="intro" aria-label="소개"><div class="in">
+    <div>
+      <div class="k"><b>입력</b>나를 소개합니다</div>
+      <h1>신정욱</h1>
+      <p class="sub">AI를 사람이 쓰는 화면으로<br>만드는 프론트엔드 개발자</p>
+      <p>AI와 웹 개발을 함께 공부하며, 모델이 낸 결과를 사용자가 쉽게 이해하고 바로 쓸 수 있는 화면으로 만드는 일에 집중하고 있습니다.</p>
+      <p class="note"><span class="guess">추측</span> 희망 직무(프론트엔드)에 맞춘 임시 소개 문장입니다.</p>
+      <button class="cta" data-go="2">프로젝트 바로 보기 →</button>
+    </div>
+    <figure class="plan" id="plan" aria-label="데이터 수집부터 서비스 배포까지의 AI 파이프라인 도면"><canvas class="g3" id="g3" aria-hidden="true"></canvas><div class="lb" id="lb0">데이터<small>수집 · 전처리</small></div><div class="lb" id="lb1">모델<small>학습 · 평가</small></div><div class="lb" id="lb2">서비스<small>API · 웹 배포</small></div><span class="tip">드래그해서 돌려보세요</span><svg viewBox="0 0 640 420" role="img">
+      <defs>
+        <pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="currentColor" stroke-opacity=".12"/></pattern>
+        <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+      </defs>
+      <g style="color:var(--ink)">
+      <rect width="640" height="420" fill="url(#g)"/>
+      <!-- data cylinder -->
+      <g transform="translate(40,70)">
+        <ellipse cx="60" cy="110" rx="62" ry="14" fill="currentColor" opacity=".15"/>
+        <rect x="0" y="20" width="120" height="90" fill="var(--bg)" stroke="currentColor" stroke-width="2"/>
+        <ellipse cx="60" cy="110" rx="60" ry="14" fill="var(--bg)" stroke="currentColor" stroke-width="2"/>
+        <rect x="1" y="20" width="118" height="90" fill="var(--bg)"/>
+        <path d="M0 20V110M120 20V110" stroke="currentColor" stroke-width="2"/>
+        <path d="M0 110A60 14 0 0 0 120 110" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M0 50A60 14 0 0 0 120 50M0 80A60 14 0 0 0 120 80" fill="none" stroke="currentColor" stroke-opacity=".5"/>
+        <ellipse cx="60" cy="20" rx="60" ry="14" fill="var(--con)" stroke="currentColor" stroke-width="2"/>
+        <text x="60" y="150" text-anchor="middle" font-size="17" font-weight="700" fill="currentColor">데이터</text>
+        <text x="60" y="170" text-anchor="middle" font-size="13" fill="currentColor" opacity=".7">수집 · 전처리</text>
+      </g>
+      <!-- model network -->
+      <g transform="translate(250,40)">
+        <rect x="-14" y="-4" width="168" height="190" fill="var(--bg)" stroke="currentColor" stroke-width="2"/>
+        <rect x="-8" y="2" width="168" height="190" fill="none" stroke="currentColor" stroke-opacity=".3"/>
+        <g stroke="currentColor" stroke-opacity=".45">
+          <path d="M20 40L70 30M20 40L70 90M20 40L70 150M20 90L70 30M20 90L70 90M20 90L70 150M20 140L70 30M20 140L70 90M20 140L70 150M70 30L120 60M70 90L120 60M70 150L120 60M70 30L120 120M70 90L120 120M70 150L120 120"/>
+        </g>
+        <g fill="var(--bg)" stroke="currentColor" stroke-width="2">
+          <circle cx="20" cy="40" r="9"/><circle cx="20" cy="90" r="9"/><circle cx="20" cy="140" r="9"/>
+          <circle cx="70" cy="30" r="9"/><circle cx="70" cy="90" r="9"/><circle cx="70" cy="150" r="9"/>
+        </g>
+        <circle cx="120" cy="60" r="11" fill="#ffe600" stroke="currentColor" stroke-width="2"/>
+        <circle cx="120" cy="120" r="9" fill="var(--bg)" stroke="currentColor" stroke-width="2"/>
+        <text x="70" y="220" text-anchor="middle" font-size="17" font-weight="700" fill="currentColor">모델</text>
+        <text x="70" y="240" text-anchor="middle" font-size="13" fill="currentColor" opacity=".7">학습 · 평가</text>
+      </g>
+      <!-- browser/service -->
+      <g transform="translate(450,60)">
+        <rect x="6" y="6" width="150" height="150" fill="currentColor" opacity=".15"/>
+        <rect x="0" y="0" width="150" height="150" fill="var(--bg)" stroke="currentColor" stroke-width="2"/>
+        <path d="M0 24H150" stroke="currentColor" stroke-width="2"/>
+        <g fill="currentColor"><circle cx="13" cy="12" r="3.5"/><circle cx="25" cy="12" r="3.5"/><circle cx="37" cy="12" r="3.5"/></g>
+        <rect x="14" y="38" width="80" height="10" fill="currentColor"/>
+        <rect x="14" y="56" width="120" height="6" fill="currentColor" opacity=".3"/>
+        <rect x="14" y="68" width="100" height="6" fill="currentColor" opacity=".3"/>
+        <rect x="14" y="88" width="122" height="40" fill="var(--con)" stroke="currentColor"/>
+        <rect x="22" y="110" width="14" height="12" fill="currentColor"/><rect x="42" y="100" width="14" height="22" fill="currentColor"/><rect x="62" y="94" width="14" height="28" fill="#ffe600" stroke="currentColor"/><rect x="82" y="104" width="14" height="18" fill="currentColor"/>
+        <text x="75" y="180" text-anchor="middle" font-size="17" font-weight="700" fill="currentColor">서비스</text>
+        <text x="75" y="200" text-anchor="middle" font-size="13" fill="currentColor" opacity=".7">API · 웹 배포</text>
+      </g>
+      <!-- arrows -->
+      <g stroke="currentColor" stroke-width="2" fill="none" marker-end="url(#ar)">
+        <path d="M168 135H226"/><path d="M412 135H440"/>
+      </g>
+      <!-- feedback loop -->
+      <path d="M525 290V340H110V255" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#ar)"/>
+      <rect x="230" y="326" width="180" height="28" fill="#ffe600" stroke="currentColor"/>
+      <text x="320" y="345" text-anchor="middle" font-size="14" font-weight="700" fill="#111">사용자 피드백으로 개선</text>
+      <!-- dimension line -->
+      <path d="M40 395H600M40 388V402M600 388V402" stroke="currentColor" stroke-opacity=".6"/>
+      <text x="320" y="390" text-anchor="middle" font-size="12" fill="currentColor" opacity=".7">데이터에서 서비스까지, 처음부터 끝까지</text>
+      </g>
+    </svg></figure>
+  </div></section>
+
+  <section class="stage sk pad" id="skills" aria-label="기술 스택"><div class="in">
+    <div>
+      <div class="k"><b>학습</b>지금까지 익힌 것</div>
+      <h2>기술 스택</h2>
+      <p>React 중심의 화면 개발이 주력이고, AI 과정에서 익힌 Python과 모델 API 연동으로 AI 기능이 들어간 화면까지 만듭니다.</p>
+      <div class="log"><div>반응형, 접근성을 지키는 화면 구현</div><div>AI 모델과 API를 화면에 연결</div><div>Git으로 팀 협업</div></div>
+      <p class="note" style="margin-top:12px"><span class="guess">추측</span> 기술 이름은 세 프로젝트에서 실제로 쓴 것이고, 막대 길이는 임시입니다.</p>
+    </div>
+    <div class="groups" id="sk"></div>
+  </div></section>
+
+  <section class="stage pj pad" id="projects" aria-label="프로젝트"><div class="wm" id="wm" aria-hidden="true">Drewary</div><canvas class="p3" id="p3" aria-hidden="true"></canvas><div class="in">
+    <div>
+      <div class="k"><b>추론</b>배운 것으로 만든 것</div>
+      <div class="ptabs" id="ptabs" role="tablist" aria-label="프로젝트 선택"></div>
+      <div id="phead"></div>
+      <div class="plist" id="plist" role="tablist" aria-label="이 프로젝트에서 한 작업"></div>
+    </div>
+    <article class="detail" id="detail" role="tabpanel" aria-live="polite"></article>
+  </div></section>
+
+  <section class="stage edu pad" id="education" aria-label="교육"><div class="in">
+    <div class="k"><b>검증</b>어디서 배웠나</div>
+    <h2>교육과 자격</h2>
+    <ol class="steps">
+      <li><time>2026 수강 중</time><div><strong>MBC 컴퓨터아카데미 · AI-X 융복합 인재 양성 과정</strong><br>AI 모델링과 웹 서비스 개발을 함께 다루는 과정</div></li>
+      <li><time>졸업</time><div><strong>동국대학교 WISE캠퍼스 · 공공행정경찰학부</strong><br>컴퓨터공학과로 입학해 전공 기초를 공부한 뒤 전과</div></li>
+      <li><time>취득일 입력</time><div><strong>자격증 입력</strong><br>예: 정보처리기사, SQLD, ADsP 중 취득한 것</div></li>
+    </ol>
+    <p class="note" style="margin-top:14px">과정 기간, 졸업 연도, 자격증은 아직 비워 두었습니다.</p>
+  </div></section>
+
+  <section class="stage ct pad" id="contact" aria-label="연락처"><div class="in">
+    <div>
+      <div class="k"><b>배포</b>이제 현장으로</div>
+      <h2>함께 일할<br>준비가 됐습니다</h2>
+      <p>이력서와 자세한 프로젝트 설명은 요청하시면 바로 보내드리겠습니다.</p>
+    </div>
+    <div class="clist" id="cl"></div>
+  </div></section>
+</main>
+
+<footer class="pad">
+  <button class="nav" id="prev" aria-label="이전 단계">←</button>
+  <span id="count">1 / 5</span>
+  <span id="lbl">입력 · 소개</span>
+  <span class="hint">← → 키, 마우스 휠로 이동</span>
+  <button class="nav" id="next" aria-label="다음 단계" style="margin-left:auto">→</button>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const ST=[['입력','소개','intro'],['학습','기술','skills'],['추론','프로젝트','projects'],['검증','교육','education'],['배포','연락처','contact']];
+const $=i=>document.getElementById(i);
+const track=$('track'),stages=[...document.querySelectorAll('.stage')];
+$('rail').insertAdjacentHTML('beforeend',ST.map((s,i)=>`<button data-go="${i}" aria-label="${s[1]}"><i></i><span><small>${s[0]}</small>${s[1]}</span></button>`).join(''));
+const rb=[...$('rail').querySelectorAll('button')];
+
+const DW=[
+ {t:'브랜드 로고와 컬러',m:'브랜딩',r:['물감 팔레트를 알파벳 D 모양으로 만든 심볼 로고(팔레트 D)를 기획하고 시안 제작, 워드마크까지 디자인','팔레트 위 물감 세 방울(빨강, 노랑, 초록)을 서비스 전체 포인트 컬러로 정해 워드마크, 버튼 아이콘, 그래프에 같은 색을 써서 화면 톤을 통일','푸터에 로고 문구, 슬로건, 팀원 이름과 역할 정리'],c:['#f15f45','#f6a81c','#4aa88e'],i:'logo'},
+ {t:'일기 쓰기 화면 개편',m:'DiaryEditor',r:['텍스트/그림 일기 전환 토글을 없애고 [취소] [그림 생성하기] [저장하기] 세 버튼으로 단순화. 그림 없이 저장하면 텍스트 일기, 그림을 생성하면 그림 일기','생성한 그림은 X로 지우고, 이미 저장된 그림을 지울 때는 확인 창 표시. 그림 일기를 텍스트 일기로 바꿔 저장하면 백엔드에서 Storage 파일도 함께 삭제','[그림 생성하기] 버튼에 브랜드 3색 팔레트 아이콘(SVG)을 직접 그리고, 남은 생성 횟수와 호버, 생성 중 움직임을 넣음','일기 글씨체 교체(고운돋움 → 싱글데이)'],c:['React','SVG','UX 단순화'],i:'editor'},
+ {t:'이달의 감정 통계',m:'EmotionStatsBar · GET /diaries/emotion-stats',r:['감정 통계 API를 직접 만들고, 감정별 비율 막대와 캐릭터 드로리 이미지로 마이페이지에 표시','감정 7종에 맞춘 드로리 표정 이미지 적용. 오늘의 코멘트에서도 일기 감정에 따라 표정이 바뀜'],c:['API 설계','데이터 시각화'],i:'stats'},
+ {t:'레이아웃과 공통 UI',m:'MainLayout · FadeImage · errorMessage.js',r:['오른쪽 사이드 메뉴 접기/펼치기: 접으면 아이콘만, 호버 시 툴팁, 현재 페이지 강조와 MY 배지','공통 상단에 서비스 소개 문구와 내 기록 요약 칩 추가','FadeImage 컴포넌트로 이미지가 다 불러와지면 부드럽게 나타나게 해 깜빡임 제거(일기, 만화, 달력 공통)','백엔드 에러 코드를 사용자용 한국어 문구로 바꾸는 공통 처리, 달력 주말 색 표시'],c:['공통 컴포넌트','Tailwind'],i:'layout'},
+ {t:'빈 상태 화면 개선',m:'메인 · 친구 화면',r:['한주만화가 없을 때 드로리, 안내 문구, [한주만화 그리기] 버튼 표시. 이번 주 일기가 없으면 버튼 비활성화','친구 소식이 적으면 남는 칸에 "새 소식은 여기까지예요"와 [친구 추가하기] 버튼','친구 목록이 비어 있으면 버튼으로 바로 친구 추가 창 열기'],c:['Empty state','UX'],i:'empty'},
+ {t:'회원 탈퇴 흐름',m:'AccountSettingsPage · withdrawFlow.js',r:['카카오, 구글, 네이버 로그인 수단별로 소셜 연결까지 해제해야 탈퇴가 끝나는 흐름 구현','프론트에서 로그인 수단 정보를 백엔드로 전달'],c:['OAuth','프론트·백엔드 연계'],i:'withdraw'},
+ {t:'마이페이지 성능 개선',m:'프론트 · 백엔드 연계',big:1,r:['마이페이지 로딩이 약 2.7초 걸리던 문제를 분석','DB 커넥션 풀을 늘리고 Supabase 트랜잭션 풀러로 전환','그림 Signed URL 캐시 적용','그 결과 가장 느린 요청이 약 0.66초로 줄어듦'],c:['Supabase','캐싱','성능 분석'],i:'perf'}];
+const I={
+ logo:'<svg viewBox="0 0 220 120"><path d="M22 14H62A46 46 0 0 1 62 106H22Z" fill="var(--bg)" stroke="currentColor" stroke-width="3"/><circle cx="44" cy="84" r="9" fill="var(--con)" stroke="currentColor" stroke-width="2.5"/><circle cx="52" cy="36" r="10" fill="#f15f45"/><circle cx="78" cy="50" r="10" fill="#f6a81c"/><circle cx="76" cy="78" r="10" fill="#4aa88e"/><text x="120" y="67" font-size="24" font-weight="800" fill="currentColor" font-family="Hanken Grotesk,sans-serif">Drewary</text></svg>',
+ editor:'<svg viewBox="0 0 220 120"><rect x="14" y="8" width="192" height="104" fill="var(--bg)" stroke="currentColor" stroke-width="3"/><rect x="28" y="22" width="110" height="7" fill="currentColor"/><rect x="28" y="36" width="160" height="5" fill="currentColor" opacity=".3"/><rect x="28" y="46" width="140" height="5" fill="currentColor" opacity=".3"/><rect x="28" y="56" width="150" height="5" fill="currentColor" opacity=".3"/><rect x="28" y="82" width="38" height="18" fill="none" stroke="currentColor" stroke-width="2"/><rect x="74" y="82" width="70" height="18" fill="currentColor"/><circle cx="88" cy="91" r="4" fill="#f15f45"/><circle cx="98" cy="91" r="4" fill="#f6a81c"/><circle cx="108" cy="91" r="4" fill="#4aa88e"/><text x="132" y="95" font-size="10" fill="var(--bg)" text-anchor="middle">3</text><rect x="152" y="82" width="40" height="18" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
+ stats:'<svg viewBox="0 0 220 120">'+[70,52,40,30,22,14,8].map((w,k)=>`<rect x="40" y="${10+k*15}" width="${w*2.2}" height="9" fill="${['#f6a81c','#4aa88e','#f15f45','currentColor','#f6a81c','#4aa88e','#f15f45'][k]}" ${k==3?'opacity=".5"':''}/><circle cx="24" cy="${14.5+k*15}" r="6" fill="var(--bg)" stroke="currentColor" stroke-width="1.5"/>`).join('')+'</svg>',
+ layout:'<svg viewBox="0 0 220 120"><rect x="10" y="10" width="200" height="100" fill="var(--bg)" stroke="currentColor" stroke-width="3"/><rect x="176" y="10" width="34" height="100" fill="var(--con)" stroke="currentColor" stroke-width="2"/>'+[0,1,2,3].map(k=>`<rect x="186" y="${22+k*20}" width="14" height="12" fill="${k==1?'#f6a81c':'currentColor'}" ${k==1?'':'opacity=".7"'}/>`).join('')+'<path d="M178 48H150V36H178" fill="none"/><rect x="118" y="38" width="52" height="20" fill="currentColor"/><path d="M170 44L178 48L170 52Z" fill="currentColor"/><rect x="126" y="45" width="36" height="5" fill="var(--bg)"/><rect x="24" y="24" width="80" height="8" fill="currentColor"/><rect x="24" y="44" width="30" height="12" rx="6" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="60" y="44" width="30" height="12" rx="6" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="24" y="66" width="70" height="34" fill="var(--con)"/></svg>',
+ empty:'<svg viewBox="0 0 220 120"><rect x="30" y="8" width="160" height="104" fill="var(--bg)" stroke="currentColor" stroke-width="2" stroke-dasharray="6 5"/><circle cx="110" cy="42" r="18" fill="#f6a81c" stroke="currentColor" stroke-width="2.5"/><circle cx="104" cy="39" r="2.5" fill="#111"/><circle cx="116" cy="39" r="2.5" fill="#111"/><path d="M104 47q6 5 12 0" fill="none" stroke="#111" stroke-width="2"/><rect x="72" y="68" width="76" height="6" fill="currentColor" opacity=".4"/><rect x="78" y="84" width="64" height="18" fill="currentColor"/></svg>',
+ withdraw:'<svg viewBox="0 0 220 120"><g font-size="16" font-weight="800" text-anchor="middle"><circle cx="34" cy="26" r="16" fill="#fee500" stroke="currentColor" stroke-width="2"/><text x="34" y="32" fill="#111">K</text><circle cx="34" cy="60" r="16" fill="var(--bg)" stroke="currentColor" stroke-width="2"/><text x="34" y="66" fill="currentColor">G</text><circle cx="34" cy="94" r="16" fill="#03c75a" stroke="currentColor" stroke-width="2"/><text x="34" y="100" fill="#fff">N</text></g><path d="M56 60H90M60 26C80 26 76 60 90 60M60 94C80 94 76 60 90 60" fill="none" stroke="currentColor" stroke-width="2"/><path d="M98 50L110 70M110 50L98 70" stroke="#f15f45" stroke-width="4"/><path d="M118 60H150" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/><rect x="156" y="38" width="44" height="44" fill="currentColor"/><path d="M166 60L175 69L191 51" fill="none" stroke="var(--bg)" stroke-width="4"/></svg>',
+ collect:'<svg viewBox="0 0 220 120"><g font-size="10" font-weight="700" text-anchor="middle">'+['기상','운항','여객'].map((t,k)=>`<rect x="8" y="${8+k*36}" width="50" height="26" fill="var(--bg)" stroke="currentColor" stroke-width="2"/><text x="33" y="${25+k*36}" fill="currentColor">${t}</text><path d="M58 ${21+k*36}L100 60" stroke="currentColor" stroke-width="1.5"/>`).join('')+'</g><circle cx="112" cy="60" r="14" fill="#ffe600" stroke="currentColor" stroke-width="2"/><path d="M112 51V60L118 64" fill="none" stroke="#111" stroke-width="2"/><path d="M126 60H150" stroke="currentColor" stroke-width="2"/><ellipse cx="182" cy="38" rx="28" ry="8" fill="var(--con)" stroke="currentColor" stroke-width="2"/><path d="M154 38V82A28 8 0 0 0 210 82V38" fill="var(--bg)" stroke="currentColor" stroke-width="2"/><ellipse cx="182" cy="38" rx="28" ry="8" fill="#0b5fff" stroke="currentColor" stroke-width="2"/><text x="182" y="104" font-size="10" text-anchor="middle" fill="currentColor">호출 약 33% 절감</text></svg>',
+ clean:'<svg viewBox="0 0 220 120"><g stroke="currentColor" stroke-width="1.5">'+[0,1,2,3,4].map(r=>[0,1,2,3].map(c=>`<rect x="${14+c*34}" y="${10+r*20}" width="34" height="20" fill="${r==0?'var(--con)':(r==2&&c==1)||(r==3&&c==3)?'#ffe600':'var(--bg)'}"/>`).join('')).join('')+'</g><path d="M56 62L76 70M76 62L56 70" stroke="#e8251a" stroke-width="2.5"/><path d="M120 82L140 70" stroke="#e8251a" stroke-width="2.5"/><path d="M178 24L206 34V60C206 78 194 90 178 98C162 90 150 78 150 60V34Z" fill="#0b5fff" stroke="currentColor" stroke-width="2"/><path d="M166 60L175 69L191 51" fill="none" stroke="#fff" stroke-width="4"/></svg>',
+ guide:'<svg viewBox="0 0 220 120"><path d="M14 92H206" stroke="currentColor" stroke-width="2"/><path d="M30 70L120 40L150 30Q164 26 166 32Q168 38 154 44L124 56L100 84L88 86L98 60L58 72L46 82L38 82L42 70Z" fill="var(--bg)" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><rect x="150" y="56" width="58" height="56" fill="#0b5fff" stroke="currentColor" stroke-width="2"/><rect x="158" y="66" width="34" height="6" fill="#fff"/><rect x="158" y="78" width="42" height="5" fill="#fff" opacity=".6"/><rect x="158" y="88" width="28" height="5" fill="#fff" opacity=".6"/><rect x="158" y="98" width="16" height="8" fill="#ffe600"/></svg>',
+ dash:'<svg viewBox="0 0 220 120"><rect x="8" y="8" width="204" height="104" fill="var(--bg)" stroke="currentColor" stroke-width="3"/><rect x="8" y="8" width="40" height="104" fill="var(--con)" stroke="currentColor" stroke-width="2"/><rect x="16" y="20" width="24" height="5" fill="currentColor"/><rect x="16" y="32" width="20" height="5" fill="currentColor" opacity=".5"/><rect x="16" y="44" width="22" height="5" fill="currentColor" opacity=".5"/><rect x="58" y="18" width="44" height="22" fill="#0b5fff"/><rect x="108" y="18" width="44" height="22" fill="var(--con)"/><rect x="158" y="18" width="44" height="22" fill="var(--con)"/><path d="M60 98L80 80L100 86L122 62L142 70L164 52L200 58" fill="none" stroke="currentColor" stroke-width="2.5"/>'+[0,1,2,3,4,5].map(k=>`<rect x="${62+k*22}" y="${100-[8,12,6,14,10,16][k]}" width="10" height="${[8,12,6,14,10,16][k]}" fill="#ffe600" stroke="currentColor"/>`).join('')+'</svg>',
+ model:'<svg viewBox="0 0 220 120"><text x="14" y="20" font-size="10" fill="currentColor">날짜 기준 분할</text><rect x="14" y="26" width="130" height="16" fill="#0b5fff"/><rect x="144" y="26" width="62" height="16" fill="#ffe600" stroke="currentColor"/><text x="79" y="38" font-size="10" fill="#fff" text-anchor="middle">학습</text><text x="175" y="38" font-size="10" fill="#111" text-anchor="middle">평가</text><path d="M144 20V48" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3"/><rect x="40" y="62" width="64" height="46" fill="var(--bg)" stroke="currentColor" stroke-width="2.5"/><text x="72" y="92" font-size="20" font-weight="800" text-anchor="middle" fill="currentColor">Y</text><rect x="116" y="62" width="64" height="46" fill="currentColor"/><text x="148" y="92" font-size="20" font-weight="800" text-anchor="middle" fill="var(--bg)">N</text></svg>',
+ arch:'<svg viewBox="0 0 220 120"><rect x="20" y="10" width="180" height="40" fill="var(--bg)" stroke="currentColor" stroke-width="2.5"/><text x="110" y="35" font-size="12" font-weight="700" text-anchor="middle" fill="currentColor">사용자 화면</text><path d="M10 60H210" stroke="currentColor" stroke-width="2" stroke-dasharray="6 4"/><rect x="20" y="70" width="180" height="40" fill="#0b5fff" stroke="currentColor" stroke-width="2.5"/><text x="110" y="95" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">데이터 처리 계층</text><path d="M70 70V50M150 70V50" stroke="currentColor" stroke-width="2"/><rect x="164" y="54" width="44" height="12" fill="#ffe600" stroke="currentColor"/><text x="186" y="63" font-size="8" text-anchor="middle" fill="#111">팀 연동</text></svg>',
+ home:'<svg viewBox="0 0 220 120"><rect x="8" y="6" width="204" height="108" fill="var(--bg)" stroke="currentColor" stroke-width="3"/><rect x="8" y="6" width="204" height="40" fill="#1b9aaa"/><rect x="40" y="20" width="140" height="14" rx="7" fill="#fff"/><circle cx="168" cy="27" r="4" fill="none" stroke="#111" stroke-width="2"/>'+[0,1,2].map(k=>`<rect x="${18+k*42}" y="56" width="36" height="46" fill="var(--con)" stroke="currentColor" stroke-width="1.5"/><text x="${23+k*42}" y="68" font-size="10" font-weight="800" fill="${k?'currentColor':'#ff7a45'}">${k+1}</text>`).join('')+'<rect x="146" y="56" width="58" height="46" fill="var(--con)" stroke="currentColor" stroke-width="1.5"/><path d="M175 64C167 64 163 70 163 75C163 83 175 94 175 94C175 94 187 83 187 75C187 70 183 64 175 64Z" fill="#ff7a45" stroke="currentColor" stroke-width="1.5"/><circle cx="175" cy="75" r="4" fill="#fff"/></svg>',
+ list:'<svg viewBox="0 0 220 120"><rect x="10" y="8" width="44" height="16" fill="currentColor"/><text x="32" y="20" font-size="10" text-anchor="middle" fill="var(--bg)">국내</text><rect x="58" y="8" width="44" height="16" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="80" y="20" font-size="10" text-anchor="middle" fill="currentColor">해외</text><text x="210" y="20" font-size="10" text-anchor="end" fill="currentColor">인기순 ▾</text>'+[0,1,2,3].map(k=>`<g transform="translate(${10+k*51},32)"><rect width="46" height="62" fill="var(--bg)" stroke="currentColor" stroke-width="1.5"/><rect width="46" height="32" fill="${k%2?'#1b9aaa':'#ff7a45'}"/><rect x="5" y="38" width="30" height="5" fill="currentColor"/><rect x="5" y="48" width="22" height="4" fill="currentColor" opacity=".4"/></g>`).join('')+'<g font-size="10" text-anchor="middle"><rect x="86" y="102" width="14" height="14" fill="currentColor"/><text x="93" y="113" fill="var(--bg)">1</text><text x="110" y="113" fill="currentColor">2</text><text x="124" y="113" fill="currentColor">3</text></g></svg>',
+ css:'<svg viewBox="0 0 220 120"><text x="12" y="20" font-size="11" fill="currentColor">개선 전</text><rect x="60" y="10" width="148" height="14" fill="#ff7a45"/><text x="204" y="21" font-size="10" font-weight="700" text-anchor="end" fill="#111">1,533줄</text><text x="12" y="44" font-size="11" fill="currentColor">개선 후</text><rect x="60" y="34" width="90" height="14" fill="#1b9aaa"/><text x="156" y="45" font-size="10" font-weight="700" fill="currentColor">930줄</text>'+['Header','Main','Footer','Responsive'].map((t,k)=>`<rect x="${12+k*50}" y="66" width="46" height="44" fill="${k==3?'#ffe600':'var(--bg)'}" stroke="currentColor" stroke-width="2"/><text x="${35+k*50}" y="92" font-size="8" font-weight="700" text-anchor="middle" fill="${k==3?'#111':'currentColor'}">${t}</text>`).join('')+'</svg>',
+ filter:'<svg viewBox="0 0 220 120"><rect x="12" y="10" width="56" height="20" fill="currentColor"/><text x="40" y="24" font-size="11" text-anchor="middle" fill="var(--bg)">국내</text><rect x="72" y="10" width="56" height="20" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="100" y="24" font-size="11" text-anchor="middle" fill="currentColor">해외</text><path d="M40 30V46" stroke="currentColor" stroke-width="2"/><g font-size="10" text-anchor="middle">'+['서울','부산','제주','강원'].map((t,k)=>`<rect x="${12+k*48}" y="48" width="42" height="18" rx="9" fill="${k==2?'#1b9aaa':'var(--bg)'}" stroke="currentColor" stroke-width="1.5"/><text x="${33+k*48}" y="61" fill="${k==2?'#fff':'currentColor'}">${t}</text>`).join('')+'</g><rect x="12" y="80" width="60" height="18" rx="9" fill="none" stroke="currentColor" stroke-dasharray="3 3" opacity=".5"/><text x="42" y="93" font-size="10" text-anchor="middle" fill="currentColor" opacity=".5">유럽</text><path d="M14 82L70 96" stroke="#ff7a45" stroke-width="3"/><text x="82" y="93" font-size="10" fill="currentColor">해외 대륙은 국내 탭에서 숨김</text></svg>',
+ imgfit:'<svg viewBox="0 0 220 120"><g transform="translate(12,12)"><rect width="56" height="90" fill="var(--bg)" stroke="currentColor" stroke-width="1.5"/><rect x="8" y="4" width="40" height="52" fill="#ff7a45"/><rect x="5" y="66" width="40" height="5" fill="currentColor"/></g><g transform="translate(74,12)"><rect width="56" height="90" fill="var(--bg)" stroke="currentColor" stroke-width="1.5"/><rect y="10" width="56" height="18" fill="#1b9aaa"/><rect x="5" y="40" width="40" height="5" fill="currentColor"/></g><path d="M12 108L130 108M140 60H156" stroke="currentColor" stroke-width="2"/><path d="M151 54L158 60L151 66" fill="none" stroke="currentColor" stroke-width="2"/><g transform="translate(164,12)"><rect width="46" height="90" fill="var(--bg)" stroke="currentColor" stroke-width="2"/><rect width="46" height="40" fill="#1b9aaa"/><rect width="23" height="40" fill="#ff7a45"/><rect x="5" y="50" width="30" height="5" fill="currentColor"/></g><text x="187" y="116" font-size="9" text-anchor="middle" fill="currentColor">object-fit</text></svg>',
+ learn:'<svg viewBox="0 0 220 120"><g font-size="11" font-weight="700" text-anchor="middle"><rect x="10" y="40" width="54" height="40" fill="currentColor"/><text x="37" y="64" fill="var(--bg)">Flask</text><rect x="84" y="40" width="54" height="40" fill="#ffe600" stroke="currentColor" stroke-width="2"/><text x="111" y="64" fill="#111">Jinja2</text><rect x="158" y="40" width="54" height="40" fill="var(--bg)" stroke="currentColor" stroke-width="2"/><text x="185" y="64" fill="currentColor">화면</text></g><path d="M64 60H82M138 60H156" stroke="currentColor" stroke-width="2"/><path d="M76 54L82 60L76 66M150 54L156 60L150 66" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
+ perf:'<svg viewBox="0 0 220 120"><text x="14" y="26" font-size="12" fill="currentColor">개선 전 마이페이지 로딩</text><rect x="14" y="32" width="192" height="18" fill="#f15f45"/><text x="200" y="45" font-size="12" font-weight="700" fill="#111" text-anchor="end">약 2.7초</text><text x="14" y="78" font-size="12" fill="currentColor">개선 후 가장 느린 요청</text><rect x="14" y="84" width="47" height="18" fill="#4aa88e"/><text x="68" y="97" font-size="12" font-weight="700" fill="currentColor">약 0.66초</text></svg>'};
+const FIR=[
+ {t:'공공데이터 자동 수집',m:'공공데이터 API 3종',r:['공공데이터 API 3종을 연동하고 주기별 자동 수집 시스템 구축','밀도 기반 시간 분할 조회 알고리즘으로 모의 환경에서 운항 API 호출량 약 33% 절감','수집에 실패해도 기존 정상 데이터를 지키는 예외 처리와 복구 구조'],c:['REST API','스케줄 수집'],i:'collect'},
+ {t:'데이터 정제와 검증',m:'데이터 엔지니어링',r:['결측과 중복 검증, 수집 이력 관리, 무결성 검증 구현'],c:['Pandas','NumPy'],i:'clean'},
+ {t:'공항별 맞춤 안내',m:'조회 인터페이스 · 안내 로직',r:['공항별 데이터 조회 인터페이스 개발','사용자의 공항 이용 조건에 따른 맞춤형 안내 로직 개발'],c:['백엔드 로직'],i:'guide'},
+ {t:'Streamlit 분석 대시보드',m:'프론트엔드',r:['공항 현황, 여객 이력, 통계 분석 대시보드 구현','SHA-256 기반 캐시로 여객 이력 반복 조회 처리 시간 최대 약 65% 단축'],c:['Streamlit','Altair'],i:'dash'},
+ {t:'혼잡 여부 분류 모델',m:'AI 모델 개발',r:['예상 여객 데이터로 제공기관 혼잡 Y/N 분류 모델을 개발하고 여러 모델을 비교 평가','날짜 기준 데이터 분할과 중복 제거로 학습 데이터 누수 방지'],c:['Scikit-learn','모델 평가'],i:'model'},
+ {t:'계층 분리와 팀 연동',m:'구조 설계',r:['데이터 처리 계층과 사용자 화면을 분리','팀 서비스 연동용 결과 데이터 구축','수집, 전처리, 분석, 머신러닝 평가, 화면 구현까지 전 과정 수행'],c:['아키텍처'],i:'arch'}];
+const ODY=[
+ {t:'메인 홈페이지',m:'화면 구현',r:['여행지 검색창과 카테고리 메뉴','실시간 인기 여행지 순위 카드와 기간별 필터 UI','추천 여행지, 최근 등록 여행지, 커뮤니티 인기글 영역 구성','지도 기반 여행지 탐색 화면과 검색 배너','화면 크기에 따른 반응형 레이아웃'],c:['HTML5','CSS3','반응형'],i:'home'},
+ {t:'여행지 목록 페이지',m:'화면 구현 · 인터랙션',r:['카드형 여행지 목록 UI','국내·해외 선택에 따라 지역 카테고리가 바뀌는 동적 전환','JavaScript로 여행지 검색과 필터링','인기순·이름순 정렬과 페이지네이션','검색 결과가 없을 때 안내 메시지'],c:['JavaScript','필터 · 정렬'],i:'list'},
+ {t:'CSS 구조 개선',m:'트러블슈팅 · 유지보수',r:['같은 스타일이 여러 곳에 반복 선언되어 수정할 때마다 우선순위 충돌 위험이 있던 문제','중복 선언을 지우고 공통 스타일시트로 통합, Header · Main · Footer · Responsive 영역으로 구조화','기존 디자인을 그대로 유지하면서 CSS를 1,533줄에서 930줄로 약 39% 줄임'],c:['CSS 리팩터링'],i:'css'},
+ {t:'카테고리 필터링 오류 해결',m:'트러블슈팅',r:['국내 탭을 골라도 해외 대륙 카테고리가 보이고, 버튼의 분류값과 실제 여행지 데이터가 어긋나던 문제','국내외 구분, 지역·대륙, 국가 데이터를 분리하고 선택 상태에 따라 하위 카테고리를 JavaScript로 동적으로 바꾸도록 개선'],c:['JavaScript','데이터 구조'],i:'filter'},
+ {t:'이미지 크기 불일치 해결',m:'트러블슈팅',r:['이미지마다 해상도와 비율이 달라 카드 레이아웃이 깨지던 문제','이미지 영역 높이를 통일하고 object-fit: cover로 비율을 지키며 일관된 카드 디자인 완성'],c:['CSS'],i:'imgfit'},
+ {t:'배운 점',m:'회고',r:['팀 프로젝트에서 공통 스타일 관리와 코드 구조화가 왜 중요한지 배움','사용자 선택에 따라 화면이 바뀌는 기능을 JavaScript로 직접 구현','Flask 템플릿 환경에서 Jinja2로 정적 리소스를 연결하며 프론트와 백엔드가 이어지는 구조를 경험'],c:['Flask','Jinja2'],i:'learn'}];
+const TODO=[{t:'작업 내용 입력 대기',m:'자리표시',r:['맡은 역할, 직접 만든 화면과 기능, 사용 기술을 받으면 드루어리처럼 작업별로 채웁니다.'],c:[],i:'empty'}];
+const PJ=[
+ {n:'Drewary',w:['#f15f45','#111'],k:['#f15f45','#f6a81c','#4aa88e'],d:'"일기와 함께 나를 그려간다" 일기를 쓰면 AI가 그림과 한주만화를 그려주는 일기 서비스 <span class="guess">추측</span>',r:'<b>팀 프로젝트 · 백엔드 담당</b><br>백엔드 API와 맞닿는 화면은 직접 구현했습니다.',s:['React + Vite','Tailwind CSS v4','Redux Toolkit','Supabase'],p:DW},
+ {n:'4IR',w:['#0b5fff','#fff'],sub:'포에어',k:['#ffe600','#fff'],d:'공공데이터 API로 국내 공항의 기상, 운항, 예상 여객 정보를 모아 이용 조건에 맞춘 안내와 분석 결과를 보여주는 공항 통합 정보 서비스',r:'<b>2026.11 · 약 1개월 · 4인 팀</b><br>데이터 엔지니어링 · 백엔드 · 프론트엔드 · AI 모델 개발',s:['Python','Streamlit','Pandas','NumPy','Scikit-learn','Altair','REST API','CSV · JSON'],p:FIR},
+ {n:'ODYSSEY',w:['#0e6f7a','#fff'],sub:'어딧세이',k:['#ff7a45','#7fd6de'],d:'국내외 여행지 정보, 실시간 인기 여행지, 여행 후기와 커뮤니티 정보를 제공하는 여행 정보 플랫폼',r:'<b>약 3주 · 4인 팀 · 프론트엔드 담당</b><br>메인 홈페이지와 여행지 목록 페이지 구현',s:['HTML5','CSS3','JavaScript','Python Flask','Jinja2'],p:ODY}];
+let P=DW;
+$('ptabs').innerHTML=PJ.map((x,i)=>`<button role="tab" data-j="${i}" aria-selected="${!i}">${x.n}</button>`).join('');
+const showJ=j=>{const x=PJ[j];P=x.p;const sec=$('projects'),wm=$('wm');
+ sec.style.setProperty('--pbg',x.w[0]);sec.style.setProperty('--pink',x.w[1]);
+ wm.textContent=x.n;window.p3show&&window.p3show(j);wm.classList.remove('sw');void wm.offsetWidth;wm.classList.add('sw');
+ $('phead').innerHTML=`<h2 class="dw">${x.n}${x.sub?`<small>${x.sub}</small>`:''}<span>${x.k.map(c=>`<i style="background:${c}"></i>`).join('')}</span></h2><p class="pdesc">${x.d}</p><p class="role">${x.r}</p>${x.s.length?`<div class="chips">${x.s.map(t=>`<span>${t}</span>`).join('')}</div>`:''}`;
+ $('plist').innerHTML=P.map((p,i)=>`<button role="tab" data-p="${i}" aria-selected="${!i}"><i></i><span>${p.t}</span></button>`).join('');
+ $('ptabs').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-selected',i==j));
+ showP(0)};
+$('ptabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showJ(+b.dataset.j)});
+const showP=i=>{const p=P[i],d=$('detail');
+ d.innerHTML=`<div class="fig">${I[p.i]}</div><div class="body"><div class="meta">${p.m}</div><h3>${p.t}</h3><ul>${p.r.map(x=>`<li>${x}</li>`).join('')}</ul><div class="chips">${(p.c||[]).map(x=>x[0]=='#'?`<span style="background:${x};color:#111;border-color:${x}">${x}</span>`:`<span>${x}</span>`).join('')}</div></div>`;
+ d.classList.remove('swap');void d.offsetWidth;d.classList.add('swap');
+ $('plist').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-selected',j==i))};
+showJ(0);
+$('plist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;showP(+b.dataset.p);if(innerWidth<=900)$('detail').scrollIntoView({behavior:smooth(),block:'start'})});
+
+const S=[
+ {g:'프론트엔드',l:[['HTML · CSS · JS',75,1],['React + Vite',70],['Tailwind CSS',70],['Redux Toolkit',55],['Streamlit',70]]},
+ {g:'데이터 · AI',l:[['Python',75],['Pandas · NumPy',70],['Scikit-learn',60],['Altair',55]]},
+ {g:'백엔드 · 연동',l:[['REST API',65],['Flask · Jinja2',55],['Supabase',60],['CSV · JSON',70]]}];
+$('sk').innerHTML=S.map(s=>`<div><h3>${s.g}</h3>${s.l.map(([n,v,h])=>`<div class="row"><span>${n}</span><div class="bar"><i class="${h?'hi':''}" style="--w:${v}%"></i></div></div>`).join('')}</div>`).join('');
+
+const C=[['이메일','shinple0309@gmail.com'],['깃허브','github.com/shin2ryu','https://github.com/shin2ryu'],['블로그','입력 필요 (선택)'],['전화','입력 필요 (선택)']];
+$('cl').innerHTML=C.map(([k,v,u],i)=>`<div><small>${k}</small><span id="c${i}">${u?`<a href="${u}" target="_blank" rel="noopener">${v}</a>`:v}</span><button type="button" data-c="${i}">복사</button></div>`).join('');
+$('cl').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+ try{await navigator.clipboard.writeText($('c'+b.dataset.c).textContent);b.textContent='복사됨'}catch(_){b.textContent='복사 안 됨'}
+ setTimeout(()=>b.textContent='복사',1500)});
+
+let cur=-1;
+const smooth=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
+const go=i=>{i=Math.max(0,Math.min(ST.length-1,i));track.scrollTo({left:i*track.clientWidth,behavior:smooth()})};
+const mark=i=>{if(i===cur)return;cur=i;
+ stages.forEach((s,j)=>s.classList.toggle('on',j===i));
+ rb.forEach((b,j)=>{b.classList.toggle('on',j===i);b.classList.toggle('done',j<i);b.setAttribute('aria-current',j===i?'step':'false')});
+ $('fill').style.width=`calc(${i/(ST.length-1)*100}% - ${i/(ST.length-1)*24}px)`;
+ $('count').textContent=`${i+1} / ${ST.length}`;$('lbl').textContent=ST[i][0]+' · '+ST[i][1];
+ $('prev').disabled=i===0;$('next').disabled=i===ST.length-1;
+ history.replaceState(null,'','#'+ST[i][2])};
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let sr=0;const turn=()=>{sr=0;const cw=track.clientWidth;stages.forEach((st,i)=>{const o=Math.max(-1,Math.min(1,(i*cw-track.scrollLeft)/cw)),el=st.firstElementChild;
+ if(Math.abs(o)<.002){el.style.transform='';el.style.opacity='';return}
+ el.style.transformOrigin=o>0?'0% 50%':'100% 50%';el.style.transform=`rotateY(${o*-32}deg) translateZ(${-Math.abs(o)*220}px)`;el.style.opacity=1-Math.abs(o)*.6})};
+if(!RM)track.addEventListener('scroll',()=>{if(!sr)sr=requestAnimationFrame(turn)},{passive:true});
+let tm;track.addEventListener('scroll',()=>{clearTimeout(tm);tm=setTimeout(()=>mark(Math.round(track.scrollLeft/track.clientWidth)),60)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(+b.dataset.go)});
+$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
+addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;
+ if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(cur+1)}
+ else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1)}
+ else if(e.key==='Home'){go(0)}else if(e.key==='End'){go(ST.length-1)}});
+let lock=0;
+track.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+ const s=stages[cur],dn=e.deltaY>0;
+ if(s.scrollHeight>s.clientHeight+2){const atEnd=dn?s.scrollTop+s.clientHeight>=s.scrollHeight-2:s.scrollTop<=0;if(!atEnd)return}
+ e.preventDefault();if(lock||Math.abs(e.deltaY)<8)return;lock=1;setTimeout(()=>lock=0,750);go(cur+(dn?1:-1))},{passive:false});
+const ro=new ResizeObserver(()=>{if(cur>=0)track.scrollLeft=cur*track.clientWidth});ro.observe(track);
+const fromHash=()=>{const i=ST.findIndex(s=>'#'+s[2]===location.hash);return i<0?0:i};
+addEventListener('hashchange',()=>go(fromHash()));
+const h=fromHash();track.scrollLeft=h*track.clientWidth;mark(h);
+
+// particle name
+const h1=document.querySelector('.intro h1');
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&h1){
+ const cv=document.createElement('canvas'),cx=cv.getContext('2d');h1.appendChild(cv);
+ let stp=3,pts=[],W=0,H=0,dpr=1,mx=-999,my=-999,raf=0,col='#111';
+ const build=()=>{
+  const r=h1.getBoundingClientRect();if(!r.width)return;
+  col=getComputedStyle(document.body).color;h1.classList.add('px');
+  dpr=Math.min(2,devicePixelRatio||1);W=Math.ceil(r.width+40);H=Math.ceil(r.height+40);
+  cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';
+  const o=document.createElement('canvas');o.width=W;o.height=H;const c=o.getContext('2d');
+  const cs=getComputedStyle(h1);c.font=`${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;try{c.letterSpacing=cs.letterSpacing}catch(_){}c.textBaseline='alphabetic';c.fillStyle='#000';
+  const m=c.measureText('신정욱');c.fillText('신정욱',20,20+(r.height+m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2);
+  const d=c.getImageData(0,0,W,H).data,step=Math.max(3,Math.round(parseFloat(cs.fontSize)/30)),old=pts;stp=step;pts=[];
+  for(let y=0;y<H;y+=step)for(let x=0;x<W;x+=step)if(d[(y*W+x)*4+3]>128){
+   const q=old[pts.length];pts.push({tx:x,ty:y,x:q?q.x:Math.random()*W,y:q?q.y:H+Math.random()*H*.6,vx:0,vy:0,y2:Math.random()<.06})}
+  if(!raf)tick()};
+ const tick=()=>{cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);let moving=0;
+  const sz=stp*.86;
+  for(const p of pts){let ax=(p.tx-p.x)*.06,ay=(p.ty-p.y)*.06;const dx=p.x-mx,dy=p.y-my,dd=dx*dx+dy*dy;
+   if(dd<3600){const f=(3600-dd)/3600*6;const l=Math.sqrt(dd)||1;ax+=dx/l*f;ay+=dy/l*f}
+   p.vx=(p.vx+ax)*.78;p.vy=(p.vy+ay)*.78;p.x+=p.vx;p.y+=p.vy;if(Math.abs(p.vx)+Math.abs(p.vy)>.05)moving=1;
+   cx.fillStyle=p.y2?'#ffe600':col;cx.fillRect(p.x-sz/2,p.y-sz/2,sz,sz)}
+  raf=moving?requestAnimationFrame(tick):0};
+ const wake=()=>{col=getComputedStyle(document.body).color;if(!raf)raf=requestAnimationFrame(tick)};
+ addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;wake()});
+ addEventListener('pointerleave',()=>{mx=my=-999;wake()});
+ const hro=new ResizeObserver(()=>build());
+ document.fonts.ready.then(()=>{build();hro.observe(h1)});
+ matchMedia('(prefers-color-scheme:dark)').addEventListener('change',wake);
+}
+
+// card tilt
+if(!RM&&matchMedia('(hover:hover)').matches){const d=$('detail');
+ d.addEventListener('pointermove',e=>{const r=d.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  d.classList.add('tilt');d.style.transform=`perspective(1000px) rotateX(${-y*8}deg) rotateY(${x*10}deg) translateZ(10px)`;
+  d.style.boxShadow=`${12-x*14}px ${12-y*14}px 0 color-mix(in srgb,var(--pink) 85%,transparent)`});
+ d.addEventListener('pointerleave',()=>{d.classList.remove('tilt');d.style.transform='';d.style.boxShadow=''})}
+
+// 3D pipeline model
+if(window.THREE&&!RM){try{
+ const T=THREE,cv=$('g3'),plan=$('plan');
+ const R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(2,devicePixelRatio||1));
+ const S=new T.Scene(),cam=new T.PerspectiveCamera(30,640/420,.1,100);cam.position.set(0,5.2,15);cam.lookAt(0,.2,0);
+ S.add(new T.HemisphereLight(0xffffff,0x9a9a96,.95));const dl=new T.DirectionalLight(0xffffff,.6);dl.position.set(-4,8,6);S.add(dl);
+ const G=new T.Group();S.add(G);
+ const ink=()=>new T.Color(getComputedStyle(document.body).color),paper=()=>new T.Color(getComputedStyle(document.body).backgroundColor);
+ const lineM=new T.LineBasicMaterial({color:ink()}),paperM=new T.MeshLambertMaterial({color:paper()}),yM=new T.MeshLambertMaterial({color:0xffe600}),inkM=new T.MeshLambertMaterial({color:ink()});
+ const solid=(geo,m,x,y,z,parent=G)=>{const ms=new T.Mesh(geo,m);ms.position.set(x,y,z);ms.add(new T.LineSegments(new T.EdgesGeometry(geo,25),lineM));parent.add(ms);return ms};
+ // shadow plate
+ const sh=new T.Mesh(new T.PlaneGeometry(14,5.2),new T.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.07}));sh.rotation.x=-Math.PI/2;sh.position.y=-1.62;G.add(sh);
+ // data: stacked discs
+ const D=new T.Group();D.position.set(-4.6,0,0);G.add(D);
+ for(let i=0;i<3;i++)solid(new T.CylinderGeometry(1.1,1.1,.82,40),i==2?yM:paperM,0,-1.15+i*.95,0,D);
+ // model: 3 layers of nodes
+ const M=new T.Group();G.add(M);const L=[[-1.1,4],[0,5],[1.1,3]],nodes=[];
+ L.forEach(([x,n],li)=>{for(let k=0;k<n;k++){const y=(k-(n-1)/2)*.62,z=((k%2)?.35:-.35);const sp=new T.Mesh(new T.SphereGeometry(.17,20,14),li==2&&k==1?yM:inkM);sp.position.set(x,y,z);M.add(sp);nodes.push([li,sp.position.clone()])}});
+ const lp=[];nodes.forEach(([a,pa])=>nodes.forEach(([b,pb])=>{if(b==a+1)lp.push(pa,pb)}));
+ M.add(new T.LineSegments(new T.BufferGeometry().setFromPoints(lp),new T.LineBasicMaterial({color:ink(),transparent:true,opacity:.35})));
+ solid(new T.BoxGeometry(3.2,3.6,1.6),new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0,depthWrite:false}),0,0,0,M);
+ // service: screen
+ const V=new T.Group();V.position.set(4.6,0,0);V.rotation.y=-.35;G.add(V);
+ solid(new T.BoxGeometry(2.6,2,.16),paperM,0,.15,0,V);solid(new T.BoxGeometry(.18,.8,.18),paperM,0,-1.15,0,V);solid(new T.BoxGeometry(1.1,.1,.6),paperM,0,-1.55,0,V);
+ [[.35,0],[.7,0],[1.05,1],[.55,0]].forEach(([h,y],i)=>{const b=solid(new T.BoxGeometry(.32,h,.14),y?yM:inkM,-.75+i*.5,-.55+h/2,.12,V)});
+ solid(new T.BoxGeometry(1.4,.12,.1),inkM,-.4,.85,.1,V);
+ // packets along path
+ const path=new T.CatmullRomCurve3([new T.Vector3(-4.6,1.4,0),new T.Vector3(-2.6,1.2,.6),new T.Vector3(-1.2,0,0),new T.Vector3(0,.3,-.4),new T.Vector3(1.2,0,0),new T.Vector3(2.8,.8,.5),new T.Vector3(4.2,.4,.3)]);
+ const pg=new T.BoxGeometry(.2,.2,.2),pk=[];
+ for(let i=0;i<14;i++){const m=new T.Mesh(pg,i%5==0?yM:inkM);m.userData.t=i/14;G.add(m);pk.push(m)}
+ const tube=new T.Line(new T.BufferGeometry().setFromPoints(path.getPoints(80)),new T.LineDashedMaterial({color:ink(),dashSize:.15,gapSize:.12,transparent:true,opacity:.5}));tube.computeLineDistances();G.add(tube);
+ // labels
+ const anchors=[[D,-1.9],[M,-2.2],[V,-1.95]],lbs=[0,1,2].map(i=>$('lb'+i)),v=new T.Vector3();
+ // interaction
+ let tx=0,ty=0,rx=0,ry=0,drag=null,spin=0;
+ plan.addEventListener('pointermove',e=>{const r=plan.getBoundingClientRect();if(drag){spin+=(e.clientX-drag)*.01;drag=e.clientX}else{tx=((e.clientX-r.left)/r.width-.5)*.6;ty=((e.clientY-r.top)/r.height-.5)*.3}});
+ plan.addEventListener('pointerdown',e=>{drag=e.clientX;cv.style.cursor='grabbing'});
+ addEventListener('pointerup',()=>{drag=null;cv.style.cursor=''});
+ plan.addEventListener('pointerleave',()=>{tx=ty=0});
+ const size=()=>{const w=plan.clientWidth-(parseFloat(getComputedStyle(plan).paddingLeft)*2),h=w*420/640;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
+ const pro=new ResizeObserver(size);pro.observe(plan);
+ const recolor=()=>{const c=ink();lineM.color=c;inkM.color=c;tube.material.color=c;M.children.forEach(o=>{if(o.isLineSegments&&o.material.opacity<1)o.material.color=c});paperM.color=paper()};
+ new MutationObserver(recolor).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+ matchMedia('(prefers-color-scheme:dark)').addEventListener('change',recolor);
+ let t0=performance.now(),vis=true;
+ const io=new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)requestAnimationFrame(loop)});io.observe(plan);
+ const loop=now=>{if(!vis)return;const dt=Math.max(0,Math.min(.05,(now-t0)/1000));t0=now;
+  rx+=(ty-rx)*.06;ry+=(tx+spin-ry)*.06;spin*=.985;
+  G.rotation.set(rx+.05,ry+Math.sin(now/4000)*.12,0);
+  M.rotation.y+=dt*.5;D.position.y=Math.sin(now/900)*.08;V.position.y=Math.sin(now/900+2)*.08;
+  pk.forEach(m=>{m.userData.t=(m.userData.t+dt*.07)%1;m.position.copy(path.getPointAt(Math.min(1,Math.max(0,m.userData.t))));m.rotation.x+=dt*2;m.rotation.y+=dt*1.5;const e=Math.min(1,m.userData.t*12,(1-m.userData.t)*12);m.scale.setScalar(e)});
+  R.render(S,cam);
+  const w=cv.clientWidth,h=cv.clientHeight,off=cv.offsetLeft,ot=cv.offsetTop;
+  anchors.forEach(([o,dy],i)=>{v.set(0,dy,0);o.localToWorld(v);v.project(cam);lbs[i].style.left=off+(v.x+1)/2*w+'px';lbs[i].style.top=ot+(1-v.y)/2*h+'px'});
+  requestAnimationFrame(loop)};
+ size();plan.classList.add('is3d');requestAnimationFrame(loop);
+}catch(err){$('plan').classList.remove('is3d')}}
+
+// per-project 3D models
+if(window.THREE&&!RM){try{
+ const T=THREE,cv=$('p3'),sec=$('projects');
+ const R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(2,devicePixelRatio||1));
+ const S=new T.Scene(),cam=new T.PerspectiveCamera(32,1,.1,100);cam.position.set(0,2.6,10);cam.lookAt(0,0,0);
+ S.add(new T.HemisphereLight(0xffffff,0x8a8a86,1));const dl=new T.DirectionalLight(0xffffff,.55);dl.position.set(-5,8,6);S.add(dl);
+ const lm=new T.LineBasicMaterial({color:0x111111}),W=new T.MeshLambertMaterial({color:0xffffff}),K=new T.MeshLambertMaterial({color:0x111111});
+ const mat=c=>new T.MeshLambertMaterial({color:c});
+ const add=(par,geo,m,x=0,y=0,z=0,edge=true)=>{const ms=new T.Mesh(geo,m);ms.position.set(x,y,z);if(edge)ms.add(new T.LineSegments(new T.EdgesGeometry(geo,30),lm));par.add(ms);return ms};
+ const models=[];
+ // Drewary: palette D + paint + brush
+ {const g=new T.Group(),sh=new T.Shape();sh.moveTo(-1.6,-1.7);sh.lineTo(-.2,-1.7);sh.absarc(-.2,0,1.7,-Math.PI/2,Math.PI/2,false);sh.lineTo(-1.6,1.7);sh.lineTo(-1.6,-1.7);
+  const h=new T.Path();h.absarc(-.85,-.85,.34,0,Math.PI*2,true);sh.holes.push(h);
+  const pal=add(g,new T.ExtrudeGeometry(sh,{depth:.28,bevelEnabled:true,bevelSize:.06,bevelThickness:.06,bevelSegments:2,curveSegments:40}),W);pal.rotation.x=-.25;
+  [[-.6,.75,0xf15f45],[.45,.45,0xf6a81c],[.45,-.6,0x4aa88e]].forEach(([x,y,c])=>{const b=add(pal,new T.SphereGeometry(.36,24,16),mat(c),x,y,.32,false);b.scale.z=.45});
+  const br=new T.Group();add(br,new T.CylinderGeometry(.09,.12,2.6,16),K,0,0,0,false);add(br,new T.CylinderGeometry(.14,.14,.36,16),mat(0xcfcfcf),0,-1.45,0);add(br,new T.ConeGeometry(.14,.5,16),mat(0xf15f45),0,-1.88,0,false);
+  br.position.set(1.7,.6,.9);br.rotation.z=.7;br.rotation.x=.3;g.add(br);g.userData.spin=(g,t)=>{g.rotation.y=Math.sin(t*.6)*.5;br.rotation.z=.7+Math.sin(t*2)*.08};g.userData.s=.72;models.push(g)}
+ // 4IR: control tower + orbiting plane
+ {const g=new T.Group();add(g,new T.CylinderGeometry(2.4,2.4,.12,48),W,0,-1.9,0);
+  add(g,new T.CylinderGeometry(.32,.5,2.6,20),W,0,-.55,0);add(g,new T.CylinderGeometry(.75,.6,.55,8),mat(0x0b5fff),0,.95,0);add(g,new T.CylinderGeometry(.85,.85,.1,8),K,0,1.27,0,false);add(g,new T.CylinderGeometry(.04,.04,.6,6),K,0,1.6,0,false);
+  const bl=add(g,new T.SphereGeometry(.08,10,8),mat(0xffe600),0,1.92,0,false);
+  for(let i=0;i<6;i++){add(g,new T.BoxGeometry(.5,.04,.12),mat(0xffe600),-1.6+i*.6,-1.82,1.3,false)}
+  const pl=new T.Group(),f=new T.Group();pl.add(f);
+  add(f,new T.CylinderGeometry(.17,.13,1.9,16),W).rotation.z=Math.PI/2;
+  add(f,new T.ConeGeometry(.17,.38,16),W,1.13,0,0).rotation.z=-Math.PI/2;
+  add(f,new T.BoxGeometry(.55,.04,2.1),W,.05,0,0);add(f,new T.BoxGeometry(.3,.04,.8),W,-.85,.05,0);add(f,new T.BoxGeometry(.32,.42,.04),mat(0x0b5fff),-.85,.24,0);
+  f.scale.setScalar(.85);g.add(pl);
+  g.userData.spin=(g,t)=>{const a=t*.55,r=2.3;pl.position.set(Math.cos(a)*r,.55+Math.sin(t*1.1)*.25,Math.sin(a)*r);pl.rotation.y=-a-Math.PI/2;f.rotation.x=-.35;bl.material.color.setHex(Math.sin(t*6)>0?0xffe600:0xff4a2e);g.rotation.y=Math.sin(t*.25)*.3};models.push(g)}
+ // ODYSSEY: globe with pins
+ {const g=new T.Group(),gl=new T.Group();g.add(gl);
+  add(gl,new T.SphereGeometry(1.6,40,28),mat(0x7fd6de),0,0,0,false);
+  const ring=(r,y)=>{const pts=[];for(let i=0;i<=64;i++){const a=i/64*Math.PI*2;pts.push(new T.Vector3(Math.cos(a)*r,y,Math.sin(a)*r))}return new T.Line(new T.BufferGeometry().setFromPoints(pts),lm)};
+  [-1.2,-.7,0,.7,1.2].forEach(y=>gl.add(ring(Math.sqrt(1.6**2-y*y)*1.003,y)));
+  for(let k=0;k<6;k++){const m=ring(1.605,0);m.rotation.x=Math.PI/2;m.rotation.z=k*Math.PI/6;const q=new T.Group();q.add(m);q.rotation.y=0;gl.add(q);m.rotation.set(0,0,0);q.rotation.set(0,k*Math.PI/6,Math.PI/2)}
+  [[.5,.3],[1.4,-.2],[2.4,.6],[3.6,-.5],[4.6,.15]].forEach(([lon,lat])=>{const pin=new T.Group();add(pin,new T.ConeGeometry(.12,.34,14),mat(0xff7a45),0,.17,0).rotation.x=Math.PI;add(pin,new T.SphereGeometry(.15,14,10),mat(0xff7a45),0,.4,0);
+   pin.position.setFromSphericalCoords(1.6,Math.PI/2-lat,lon);pin.lookAt(0,0,0);pin.rotateX(-Math.PI/2);gl.add(pin)});
+  add(g,new T.CylinderGeometry(.06,.06,1,10),K,0,-2.05,0,false);add(g,new T.CylinderGeometry(.8,.9,.14,32),W,0,-2.55,0);
+  const tr=new T.TorusGeometry(1.95,.025,6,90),tm=new T.Mesh(tr,K);tm.rotation.x=Math.PI/2.4;g.add(tm);
+  g.rotation.z=-.3;g.userData.spin=(g,t)=>{gl.rotation.y=t*.4};models.push(g)}
+ models.forEach(m=>{m.visible=false;S.add(m)});
+ let cur=0,born=0,mx=0,my=0,vis=false,t0=performance.now();
+ window.p3show=j=>{cur=j;born=performance.now();models.forEach((m,i)=>m.visible=i==j);cv.classList.add('on')};
+ sec.addEventListener('pointermove',e=>{const r=sec.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5});
+ const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.position.z=w/h<1.2?12:10;cam.updateProjectionMatrix()};
+ new ResizeObserver(size).observe(cv);
+ const io=new IntersectionObserver(es=>{vis=es.some(e=>e.isIntersecting);if(vis)requestAnimationFrame(loop)},{root:track,threshold:.05});io.observe(sec);
+ const loop=now=>{if(!vis)return;const t=now/1000,m=models[cur],a=Math.min(1,Math.max(0,(now-born)/900)),e=1-(1-a)**3;
+  m.userData.spin(m,t);m.scale.setScalar((.2+.8*e)*(m.userData.s||1));m.rotation.y+= (1-e)*-3.2;m.rotation.x=my*.25;m.position.x=mx*.5;
+  R.render(S,cam);requestAnimationFrame(loop)};
+ window.p3show(0);size();
+}catch(err){$('p3').classList.remove('on')}}
+}
+</script>
+</body>
+</html>
