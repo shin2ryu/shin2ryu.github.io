@@ -4,356 +4,205 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>신정욱 포트폴리오</title>
-<meta name="claude:search" content="AI를 다룰 줄 아는 프론트엔드 개발자 지망생의 취업용 개인 포트폴리오. 스크롤 대신 데이터 입력, 학습, 추론, 검증, 배포라는 AI 파이프라인 다섯 단계를 옆으로 넘기며 소개, 기술 스택, 프로젝트, 교육, 연락처를 본다. 어두운 스튜디오 배경에 주황 조명 포인트와 3D 모형이 있는 디자인으로, 상단 파이프라인 레일과 키보드, 휠, 스와이프로 이동하는 원페이지 인터랙티브 이력 사이트.">
+<meta name="claude:search" content="AI를 다루는 프론트엔드 개발자 지망생의 취업용 포트폴리오. 세로로 스크롤하면 화면 뒤에 고정된 크롬 3D 오브젝트와 배경색이 장면마다 바뀌고, 프로젝트 구간에서는 팔레트, 관제탑, 지구본 3D 모형이 나타난다. 검정, 은색, 흰색에 강렬한 파랑을 쓴 에이전시 사이트 같은 스크롤 인터랙션 이력 사이트.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&family=Sora:wght@400;600;700;800&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#f1f1ee);--mute:light-dark(#5b5b58,#a9a9a4);--con:light-dark(#d8d8d4,#2a2a28);--line:light-dark(#111,#e9e9e4);--y:#ffe600}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bk:#0a0a0b;--wh:#f4f4f2;--sv:#b9bdc4;--mu:#8d9096;--bl:#1f45ff;--ln:rgba(244,244,242,.16)}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.6 "Hanken Grotesk","Noto Sans KR",system-ui,sans-serif;overflow:hidden;word-break:keep-all;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+html{background:var(--bk);scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;color:var(--wh);font:16px/1.65 "Archivo","Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
 a{color:inherit}
-h1,h2,h3{margin:0;line-height:1.08;font-weight:800}
+h1,h2,h3{margin:0;line-height:1.02;font-weight:800}
 p{margin:0 0 12px;max-width:60ch}
-.note{font-size:13px;color:var(--mute)}
-.guess{background:var(--y);color:#111;padding:0 4px;font-size:13px;font-weight:500;white-space:nowrap}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-:focus-visible{outline:3px solid var(--y);outline-offset:2px}
-.pad{padding-inline:max(4vw,16px,env(safe-area-inset-left,0px))}
+:focus-visible{outline:2px solid var(--wh);outline-offset:3px}
+.wd{font-stretch:125%}
+.pad{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.in{max-width:1320px;margin:0 auto}
+.guess{background:var(--wh);color:var(--bk);padding:0 5px;font-size:13px;font-weight:600;white-space:nowrap;border-radius:3px}
+.note{font-size:13px;color:var(--mu)}
 
-/* top: rail */
-header{display:flex;align-items:center;gap:24px;height:68px;border-bottom:1px solid var(--line);background:var(--bg);z-index:3}
-header b{font-size:18px;white-space:nowrap}
-.rail{flex:1;display:flex;align-items:center;position:relative;max-width:760px;margin-left:auto}
-.rail::before{content:"";position:absolute;left:12px;right:12px;top:50%;height:2px;background:var(--con)}
-.rail .fill{position:absolute;left:12px;top:50%;height:2px;background:var(--ink);width:0;transition:width .5s}
-.rail button{position:relative;flex:1;display:flex;align-items:center;gap:8px;min-height:44px;padding:0}
-.rail button:last-child{flex:none}
-.rail i{width:24px;height:24px;flex:none;border:2px solid var(--ink);background:var(--bg);border-radius:50%;transition:background .3s,transform .3s}
-.rail button.done i{background:var(--ink)}
-.rail button.on i{background:var(--y);transform:scale(1.25)}
-.rail span{background:var(--bg);padding-right:8px;font-size:14px;line-height:1.2;text-align:left}
-.rail small{display:block;font-size:12px;color:var(--mute)}
-.rail button.on span{font-weight:700}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+main{position:relative}footer{position:relative;z-index:1}
 
-/* track */
-#track{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
-#track::-webkit-scrollbar{display:none}
-.stage{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;padding-block:clamp(24px,4vw,56px);display:flex}
-.stage>.in{width:100%;max-width:1240px;margin:auto}
-.k{font-size:14px;color:var(--mute);margin-bottom:10px;display:flex;gap:10px;align-items:center}
-.k b{background:var(--ink);color:var(--bg);padding:1px 8px;font-weight:700}
-.stage h2{font-size:clamp(30px,4.4vw,52px);margin-bottom:18px}
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:5;background:linear-gradient(rgba(0,0,0,.0),rgba(0,0,0,0));display:flex;align-items:center;gap:20px;height:64px;mix-blend-mode:difference;color:#fff}
+header b{font-size:17px;font-weight:800;white-space:nowrap}
+header nav{margin-left:auto;display:flex;gap:clamp(10px,2.2vw,28px);overflow-x:auto;scrollbar-width:none}
+header nav a{flex:none;text-decoration:none;font-size:14px;padding:12px 0}
+header nav a:hover{text-decoration:underline}
+#bar{position:fixed;left:0;top:0;height:2px;width:0;background:#fff;z-index:6;mix-blend-mode:difference}
 
-/* intro */
-.intro .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:center}
-.intro h1{font-size:clamp(56px,9vw,120px);letter-spacing:-.02em;line-height:.95;margin:4px 0 16px}
-.intro .sub{font-size:clamp(20px,2.2vw,26px);font-weight:700;line-height:1.3;margin-bottom:14px}
-.plan{background:var(--con);padding:clamp(12px,2vw,24px);margin:0}
-.plan svg{width:100%;height:auto;display:block}
-.plan svg text{font-family:"Hanken Grotesk","Noto Sans KR",sans-serif}
-.cta{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;background:var(--y);color:#111;font-weight:700;margin-top:10px}
+/* hero */
+.hero{min-height:100svh;display:grid;grid-template-rows:1fr auto;padding-top:64px;background:radial-gradient(60% 55% at 50% 45%,rgba(255,255,255,.22),transparent 70%)}
+.hero .mid{display:flex;justify-content:space-between;align-items:center;gap:24px;font-size:clamp(15px,1.5vw,19px);font-weight:600}
+.hero .mid span:last-child{text-align:right}
+.hero .low{display:flex;justify-content:space-between;align-items:end;gap:16px;padding-bottom:22px;flex-wrap:wrap}
+.hero h1{font-size:clamp(64px,13vw,200px);letter-spacing:-.04em;line-height:.86}
+.hero .low p{font-size:14px;margin:0;opacity:.85;max-width:30ch;text-align:right}
+.cue{display:inline-flex;gap:8px;align-items:center;font-size:13px}
+.cue i{width:1px;height:28px;background:currentColor;animation:cue 1.6s infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
-/* skills */
-.sk .in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,64px);align-items:start}
-.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:28px}
-.groups h3{font-size:18px;margin-bottom:10px;padding-bottom:8px;border-bottom:2px solid var(--line)}
-.row{display:grid;grid-template-columns:8.6em minmax(0,1fr);gap:10px;align-items:center;margin:12px 0;font-size:15px}
-.bar{height:12px;background:var(--con)}
-.bar i{display:block;height:100%;width:0;background:var(--ink);transition:width .9s cubic-bezier(.2,.7,.2,1)}
-.bar i.hi{background:var(--y);box-shadow:inset 0 0 0 1px var(--ink)}
-.stage.on .bar i{width:var(--w)}
-.log{font:14px/1.7 "Hanken Grotesk","Noto Sans KR",sans-serif;background:var(--con);padding:14px 16px;margin-top:14px}
-.log div::before{content:"› ";font-weight:700}
+/* statement */
+.about{min-height:120svh;display:grid;align-content:center;padding-block:120px}
+.about h2{font-size:clamp(40px,7.4vw,112px);letter-spacing:-.035em;text-align:center;mix-blend-mode:difference;color:#fff;line-height:1.05}
+.about .sub{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:28px;margin-top:clamp(60px,10vw,140px);border-top:1px solid var(--ln);padding-top:28px}
+.about .sub small{display:block;color:var(--mu);font-size:13px;margin-bottom:4px}
+.about .sub strong{font-size:20px}
+.about .sub p{font-size:15px;color:var(--sv)}
 
 /* projects */
-.pj .in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,56px);align-items:start}
-.plist{display:grid;border-top:2px solid var(--line);margin-top:14px}
-.pj{padding-block:clamp(16px,2.4vw,40px)}.pj h2{font-size:clamp(30px,3.6vw,46px)}@media(min-width:1100px){.plist{grid-template-columns:1fr 1fr;column-gap:16px}}.pj h2{margin-bottom:12px}
-.dw{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.dw span{display:flex;gap:6px}.dw i{width:14px;height:14px;border-radius:50%;box-shadow:0 0 0 2px var(--pink)}.dw small{font-size:18px;font-weight:500;color:var(--mute)}
-.ptabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}.ptabs button{min-height:40px;padding:0 14px;border:2px solid var(--line);font-weight:700;font-size:15px}.ptabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
-.pdesc{font-size:15px;margin-bottom:8px}.role{font-size:15px;margin-bottom:6px}.pj .chips{margin:0}
-.big{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;font-weight:800;font-size:clamp(26px,3vw,36px);line-height:1.1}.big small{font-size:14px;font-weight:500;color:var(--mute);flex-basis:100%}
-.plist button{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;text-align:left;padding:6px 4px;border-bottom:1px solid var(--line);min-height:44px;font-size:15px;line-height:1.3}
-.plist button i{width:12px;height:12px;border:2px solid var(--ink);border-radius:50%}
-.plist button[aria-selected=true]{font-weight:700}
-.plist button[aria-selected=true] i{background:var(--y)}
-.plist small{display:block;font-weight:400;color:var(--mute);font-size:13px}
-.detail{border:2px solid var(--line);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
-.detail .fig{background:var(--con);display:grid;place-items:center;border-right:2px solid var(--line);min-height:240px;padding:16px}
-.detail .fig svg{width:100%;max-width:320px;height:auto}
-.detail .body{padding:clamp(18px,2.4vw,28px);display:flex;flex-direction:column;gap:10px}
-.detail h3{font-size:clamp(22px,2.4vw,30px)}
-.detail ul{margin:0;padding-left:18px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
-.chips span{font-size:13px;border:1px solid var(--line);padding:2px 8px}
-.meta{font-size:14px;color:var(--mute)}
-.detail.swap{animation:sw .35s}
-@keyframes sw{from{opacity:0;transform:translateY(8px)}}
+.wk{padding-block:clamp(80px,10vw,140px) 40px}
+.wk h2{font-size:clamp(40px,7vw,104px);letter-spacing:-.035em}
+.wk .cnt{color:var(--mu);font-size:15px;margin-top:10px}
+.pj{color:var(--t);padding-block:clamp(70px,9vw,130px)}
+.pj .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:start}
+.pin{position:sticky;top:96px}
+.pin .sub{font-size:15px;opacity:.8}
+.pin h3{font-size:clamp(46px,6.2vw,100px);letter-spacing:-.04em;line-height:.9;margin:6px 0 22px}
+.pin .d{font-size:17px;line-height:1.6}
+.pin .r{font-size:15px;opacity:.92}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chips span{font-size:13px;border:1px solid currentColor;padding:3px 10px;border-radius:999px;opacity:.9}
+.mdl{height:clamp(180px,30vh,300px)}
+.tasks{display:grid;gap:18px}
+.tk{background:#fff;color:#111;--bg:#fff;--con:#eeeeeb;border-radius:20px;overflow:hidden;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);box-shadow:0 30px 60px -30px rgba(0,0,0,.55);transform:translateY(40px) scale(.97);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.tk.on{transform:none}
+.tk .fig{background:var(--con);display:grid;place-items:center;padding:18px}
+.tk .fig svg{width:100%;max-width:280px;height:auto}
+.tk .b{padding:clamp(18px,2.2vw,28px)}
+.tk .m{font-size:13px;color:#666}
+.tk h4{font-size:clamp(20px,2vw,26px);margin:2px 0 10px;line-height:1.2}
+.tk ul{margin:0;padding-left:18px;font-size:15px}
+.tk li{margin:3px 0}
+.tk .chips span{opacity:1;border-color:#bbb}
 
-/* education: dark */
-.edu{background:#111;color:#f1f1ee}
-.edu .k{color:#bdbdb8}.edu .k b{background:var(--y);color:#111}
-.edu .note{color:#bdbdb8}
-.steps{list-style:none;margin:8px 0 0;padding:0}
-.steps li{display:grid;grid-template-columns:10em minmax(0,1fr);gap:18px;padding:20px 0;border-top:1px solid #555}
-.steps li:first-child{border-top:2px solid var(--y)}
-.steps li:last-child{border-bottom:1px solid #555}
-.steps time{font-weight:700;color:var(--y)}
-.steps strong{font-size:clamp(18px,1.8vw,22px)}
+/* skills */
+.sk{padding-block:clamp(90px,12vw,160px)}
+.sk .in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,5vw,80px)}
+.sk h2,.ed h2{font-size:clamp(40px,6vw,88px);letter-spacing:-.035em;margin-bottom:18px}
+.sk p{color:var(--sv)}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:34px}
+.groups h3{font-size:18px;padding-bottom:10px;margin-bottom:6px;border-bottom:1px solid var(--ln)}
+.row{display:grid;grid-template-columns:8.6em minmax(0,1fr);gap:10px;align-items:center;margin:12px 0;font-size:15px}
+.bar{height:3px;background:var(--ln)}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8a8f98,#fff);transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.sk.on .bar i{width:var(--w)}
 
-/* contact: yellow */
-.ct{background:var(--y);color:#111}
-.ct .k{color:#111}.ct .k b{background:#111;color:var(--y)}
-.ct .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
-.ct h2{font-size:clamp(36px,6vw,76px)}
-.clist{border-top:3px solid #111}
-.clist div{display:grid;grid-template-columns:6em minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #111}
-.clist span{overflow-wrap:anywhere;font-weight:500}
-.clist button{min-height:44px;padding:0 14px;border:1.5px solid #111;font-size:14px}
-.clist button:hover{background:#111;color:var(--y)}
+/* education */
+.ed{padding-block:clamp(90px,12vw,160px)}
+.steps{list-style:none;margin:0;padding:0}
+.steps li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:20px;padding:26px 0;border-top:1px solid var(--ln)}
+.steps li:last-child{border-bottom:1px solid var(--ln)}
+.steps time{color:var(--sv);font-weight:600}
+.steps strong{font-size:clamp(19px,2vw,26px);display:block;margin-bottom:4px}
+.steps span{color:var(--sv)}
 
-/* bottom control */
-footer{display:flex;align-items:center;gap:14px;height:64px;border-top:1px solid var(--line);background:var(--bg)}
-.nav{width:44px;height:44px;border:2px solid var(--line);display:grid;place-items:center;font-size:20px;font-weight:700}
-.nav:disabled{opacity:.3;cursor:default}
-#count{font-weight:700;white-space:nowrap}
-#lbl{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hint{margin-left:auto;font-size:13px;color:var(--mute);white-space:nowrap}
+/* contact */
+.ct{min-height:100svh;display:grid;align-content:center;padding-block:120px;background:radial-gradient(60% 60% at 50% 40%,rgba(255,255,255,.2),transparent 70%)}
+.ct h2{font-size:clamp(44px,8vw,128px);letter-spacing:-.04em;margin-bottom:28px}
+.mail{display:inline-block;font-size:clamp(22px,3.6vw,52px);font-weight:800;text-decoration:none;border-bottom:3px solid currentColor;overflow-wrap:anywhere;line-height:1.2}
+.clist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:0 28px;margin-top:48px;border-top:1px solid rgba(255,255,255,.4)}
+.clist div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.4)}
+.clist small{grid-column:1/-1;opacity:.75;font-size:13px}
+.clist span{overflow-wrap:anywhere;font-weight:600}
+.cp{min-height:44px;padding:0 18px;border:1px solid currentColor;border-radius:999px;font-size:14px}
+.clist button{min-height:44px;padding:0 16px;border:1px solid currentColor;border-radius:999px;font-size:14px}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-block:22px;font-size:13px;color:var(--mu)}
+
+/* reveal */
+.rv{transform:translateY(36px);transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv.on{transform:none}
 
 @media(max-width:900px){
- .rail span{display:none}
- .intro .in,.sk .in,.pj .in,.ct .in{grid-template-columns:minmax(0,1fr)}
- .intro .plan{max-width:560px}
- .hint{display:none}
+ .pj .in,.sk .in{grid-template-columns:minmax(0,1fr)}
+ .pin{position:static}
+ .hero .mid{flex-direction:column;align-items:flex-start;justify-content:flex-end;padding-bottom:30vh}
+ .hero .mid span:last-child{text-align:left}
 }
 @media(max-width:600px){
- header b{font-size:16px}header{gap:14px}
- .detail{grid-template-columns:minmax(0,1fr)}.detail .fig{border-right:0;border-bottom:2px solid var(--line);min-height:150px}
+ .tk{grid-template-columns:minmax(0,1fr)}.tk .fig{min-height:140px}
  .steps li{grid-template-columns:minmax(0,1fr);gap:4px}
- .clist div{grid-template-columns:minmax(0,1fr) auto}.clist small{grid-column:1/-1}
+ .hero .low p{text-align:left}
 }
-
-/* motion: reveal on stage enter */
-@keyframes up{from{opacity:0;transform:translateY(18px)}}
-.stage.on .in>*,.stage.on .in>div>*{animation:up .7s cubic-bezier(.2,.7,.2,1) both}
-.stage.on .in>*:nth-child(2),.stage.on .in>div>*:nth-child(2){animation-delay:.08s}
-.stage.on .in>*:nth-child(3),.stage.on .in>div>*:nth-child(3){animation-delay:.16s}
-.stage.on .in>div>*:nth-child(4){animation-delay:.24s}.stage.on .in>div>*:nth-child(5){animation-delay:.3s}.stage.on .in>div>*:nth-child(n+6){animation-delay:.36s}
-/* particle name */
-.intro h1{position:relative}
-.intro h1 canvas{position:absolute;left:-20px;top:-20px;pointer-events:none}
-.intro h1.px{color:transparent}
-/* project worlds */
-.pj{position:relative;--pbg:#f15f45;--pink:#111;background:var(--pbg);color:var(--pink);transition:background-color .6s;--ink:var(--pink);--line:var(--pink);--mute:color-mix(in srgb,var(--pink) 78%,transparent)}
-.pj .in{position:relative;z-index:1}
-.pj .k b,.ptabs button[aria-selected=true]{background:var(--pink);color:var(--pbg)}
-.pj .plist button[aria-selected=true] i{background:var(--pink)}
-.pj .guess{background:#ffe600;color:#111}
-.detail{background:#fff;color:#111;--bg:#fff;--con:#efeee9;--line:#111;--ink:#111;--mute:#5b5b58;box-shadow:12px 12px 0 color-mix(in srgb,var(--pink) 85%,transparent)}
-.wm{position:absolute;right:-.04em;bottom:-.18em;font-size:clamp(110px,22vw,340px);font-weight:800;line-height:1;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:2px var(--pink);opacity:.22;pointer-events:none;white-space:nowrap;z-index:0;transition:opacity .4s}
-.wm.sw{animation:wm .9s cubic-bezier(.2,.7,.2,1)}
-@keyframes wm{from{transform:translateX(12%);opacity:0}}
-
-/* 3D */
-.plan{position:relative}
-.plan .g3{display:none;width:100%;aspect-ratio:640/420;cursor:grab;touch-action:pan-y}
-.plan.is3d svg{display:none}.plan.is3d .g3{display:block}
-.plan .lb{position:absolute;left:0;top:0;pointer-events:none;font-weight:700;font-size:15px;line-height:1.2;text-align:center;transform:translate(-50%,0);white-space:nowrap;display:none}
-.plan.is3d .lb{display:block}
-.plan .lb small{display:block;font-weight:400;font-size:13px;opacity:.75}
-.plan .tip{position:absolute;right:12px;bottom:10px;font-size:13px;opacity:.7;display:none}.plan.is3d .tip{display:block}
-#track{perspective:1600px}
-.stage>.in{transform-style:preserve-3d;will-change:transform}
-.detail{transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s;transform-style:preserve-3d}
-.detail.tilt{transition:transform .08s linear,box-shadow .2s}
-.p3{position:absolute;right:max(2vw,8px);bottom:0;width:min(44vw,600px);height:46%;z-index:0;pointer-events:none;display:none}.p3.on{display:block}
-@media(max-width:900px){.p3{width:116px;height:116px;top:50px;bottom:auto;right:4px}}
-
-/* ===== theme: dark studio ===== */
-:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#0e0f11;--ink:#f3f1ec;--mute:#9b9994;--con:#1b1c20;--line:rgba(243,241,236,.16);--y:#ff6a3d}
-body{font-family:"Sora","Noto Sans KR",system-ui,sans-serif}
-h1,h2,h3,header b{font-family:"Sora","Noto Sans KR",sans-serif;letter-spacing:-.02em}
-#glow{position:fixed;inset:0;pointer-events:none;z-index:4;background:radial-gradient(520px circle at var(--mx,70%) var(--my,30%),rgba(255,255,255,.055),transparent 70%)}
-header,footer{background:rgba(14,15,17,.82);backdrop-filter:blur(10px)}
-.rail::before{background:rgba(243,241,236,.14)}
-.rail i{border-color:rgba(243,241,236,.5)}
-.rail button.done i{background:var(--ink);border-color:var(--ink)}
-.rail button.on i{background:var(--y);border-color:var(--y);box-shadow:0 0 0 6px rgba(255,106,61,.18),0 0 24px rgba(255,106,61,.6)}
-.rail span{background:transparent}
-.k b{background:var(--ink);color:var(--bg);border-radius:999px;padding:1px 10px}
-.cta{border-radius:999px;color:#111;box-shadow:0 10px 30px -8px rgba(255,106,61,.7)}
-.guess{border-radius:4px}
-.nav{border-radius:50%;border-color:var(--line)}
-.nav:not(:disabled):hover{background:var(--ink);color:var(--bg)}
-.plan{border-radius:22px;background:radial-gradient(120% 90% at 50% 10%,#23252b,#131417);border:1px solid var(--line);overflow:hidden}
-.log{border-radius:14px;background:var(--con)}
-.bar{border-radius:99px;overflow:hidden;height:8px}.bar i{border-radius:99px}.bar i.hi{box-shadow:0 0 16px rgba(255,106,61,.6)}
-.groups h3{border-bottom:1px solid var(--line)}
-.chips span{border-radius:999px;border-color:var(--line)}
-/* projects: dark room lit by project colour */
-.pj{--ink:#f3f1ec;--line:rgba(243,241,236,.18);--mute:#a9a7a2;color:var(--ink);background:radial-gradient(70% 80% at 82% 88%,color-mix(in srgb,var(--pbg) 55%,transparent),transparent 70%),radial-gradient(50% 60% at 0% 0%,color-mix(in srgb,var(--pbg) 18%,transparent),transparent 70%),#0e0f11}
-.pj .k b{background:var(--ink);color:var(--bg)}
-.ptabs button{border:1px solid var(--line);border-radius:999px}
-.ptabs button[aria-selected=true]{background:var(--pbg);color:var(--pink);border-color:var(--pbg);box-shadow:0 0 24px color-mix(in srgb,var(--pbg) 60%,transparent)}
-.pj .plist button[aria-selected=true] i{background:var(--pbg);border-color:var(--pbg)}
-.plist{border-top:1px solid var(--line)}
-.dw i{box-shadow:none}
-.wm{-webkit-text-stroke:1.5px var(--pbg);opacity:.45}
-.detail{background:rgba(22,23,27,.86);color:var(--ink);--bg:#17181c;--con:#202227;--line:rgba(243,241,236,.22);--ink:#f3f1ec;--mute:#a9a7a2;border:1px solid var(--line);border-radius:22px;overflow:hidden;backdrop-filter:blur(8px);box-shadow:0 40px 80px -30px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.03)}
-.detail .fig{border-right:1px solid var(--line)}
-@media(max-width:600px){.detail .fig{border-right:0;border-bottom:1px solid var(--line)}}
-/* education */
-.edu{background:radial-gradient(60% 70% at 100% 0%,rgba(255,106,61,.16),transparent 70%),#121316;color:var(--ink)}
-.steps li{border-color:var(--line)!important}.steps li:first-child{border-top:2px solid var(--y)!important}
-/* contact */
-.ct{background:radial-gradient(70% 90% at 20% 100%,#ff8a5c,transparent 70%),var(--y)}
-.clist button{border-radius:999px}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}.rv,.tk{transform:none}}
 </style>
 </head>
 <body>
-<div id="glow" aria-hidden="true"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="bar"></div>
 <header class="pad">
   <b>신정욱</b>
-  <nav class="rail" id="rail" aria-label="단계 이동"><div class="fill" id="fill"></div></nav>
+  <nav aria-label="섹션"><a href="#about">소개</a><a href="#work">프로젝트</a><a href="#skills">기술</a><a href="#education">교육</a><a href="#contact">연락처</a></nav>
 </header>
 
-<main id="track">
-  <section class="stage intro pad" id="intro" aria-label="소개"><div class="in">
-    <div>
-      <div class="k"><b>입력</b>나를 소개합니다</div>
+<main>
+  <section class="hero pad" id="top" data-c="#1f45ff" data-s="hero">
+    <div class="mid in" style="width:100%"><span>데이터를 이해하는</span><span>프론트엔드 개발자</span></div>
+    <div class="low in" style="width:100%">
       <h1>신정욱</h1>
-      <p class="sub">AI를 사람이 쓰는 화면으로<br>만드는 프론트엔드 개발자</p>
-      <p>AI와 웹 개발을 함께 공부하며, 모델이 낸 결과를 사용자가 쉽게 이해하고 바로 쓸 수 있는 화면으로 만드는 일에 집중하고 있습니다.</p>
-      <p class="note"><span class="guess">추측</span> 희망 직무(프론트엔드)에 맞춘 임시 소개 문장입니다.</p>
-      <button class="cta" data-go="2">프로젝트 바로 보기 →</button>
+      <div style="display:grid;gap:14px;justify-items:end"><p>AI가 낸 결과를 사람이 쓰는 화면으로 만듭니다.</p><span class="cue"><i></i>스크롤</span></div>
     </div>
-    <figure class="plan" id="plan" aria-label="데이터 수집부터 서비스 배포까지의 AI 파이프라인 도면"><canvas class="g3" id="g3" aria-hidden="true"></canvas><div class="lb" id="lb0">데이터<small>수집 · 전처리</small></div><div class="lb" id="lb1">모델<small>학습 · 평가</small></div><div class="lb" id="lb2">서비스<small>API · 웹 배포</small></div><span class="tip">드래그해서 돌려보세요</span><svg viewBox="0 0 640 420" role="img">
-      <defs>
-        <pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="currentColor" stroke-opacity=".12"/></pattern>
-        <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
-      </defs>
-      <g style="color:var(--ink)">
-      <rect width="640" height="420" fill="url(#g)"/>
-      <!-- data cylinder -->
-      <g transform="translate(40,70)">
-        <ellipse cx="60" cy="110" rx="62" ry="14" fill="currentColor" opacity=".15"/>
-        <rect x="0" y="20" width="120" height="90" fill="var(--bg)" stroke="currentColor" stroke-width="2"/>
-        <ellipse cx="60" cy="110" rx="60" ry="14" fill="var(--bg)" stroke="currentColor" stroke-width="2"/>
-        <rect x="1" y="20" width="118" height="90" fill="var(--bg)"/>
-        <path d="M0 20V110M120 20V110" stroke="currentColor" stroke-width="2"/>
-        <path d="M0 110A60 14 0 0 0 120 110" fill="none" stroke="currentColor" stroke-width="2"/>
-        <path d="M0 50A60 14 0 0 0 120 50M0 80A60 14 0 0 0 120 80" fill="none" stroke="currentColor" stroke-opacity=".5"/>
-        <ellipse cx="60" cy="20" rx="60" ry="14" fill="var(--con)" stroke="currentColor" stroke-width="2"/>
-        <text x="60" y="150" text-anchor="middle" font-size="17" font-weight="700" fill="currentColor">데이터</text>
-        <text x="60" y="170" text-anchor="middle" font-size="13" fill="currentColor" opacity=".7">수집 · 전처리</text>
-      </g>
-      <!-- model network -->
-      <g transform="translate(250,40)">
-        <rect x="-14" y="-4" width="168" height="190" fill="var(--bg)" stroke="currentColor" stroke-width="2"/>
-        <rect x="-8" y="2" width="168" height="190" fill="none" stroke="currentColor" stroke-opacity=".3"/>
-        <g stroke="currentColor" stroke-opacity=".45">
-          <path d="M20 40L70 30M20 40L70 90M20 40L70 150M20 90L70 30M20 90L70 90M20 90L70 150M20 140L70 30M20 140L70 90M20 140L70 150M70 30L120 60M70 90L120 60M70 150L120 60M70 30L120 120M70 90L120 120M70 150L120 120"/>
-        </g>
-        <g fill="var(--bg)" stroke="currentColor" stroke-width="2">
-          <circle cx="20" cy="40" r="9"/><circle cx="20" cy="90" r="9"/><circle cx="20" cy="140" r="9"/>
-          <circle cx="70" cy="30" r="9"/><circle cx="70" cy="90" r="9"/><circle cx="70" cy="150" r="9"/>
-        </g>
-        <circle cx="120" cy="60" r="11" fill="#ffe600" stroke="currentColor" stroke-width="2"/>
-        <circle cx="120" cy="120" r="9" fill="var(--bg)" stroke="currentColor" stroke-width="2"/>
-        <text x="70" y="220" text-anchor="middle" font-size="17" font-weight="700" fill="currentColor">모델</text>
-        <text x="70" y="240" text-anchor="middle" font-size="13" fill="currentColor" opacity=".7">학습 · 평가</text>
-      </g>
-      <!-- browser/service -->
-      <g transform="translate(450,60)">
-        <rect x="6" y="6" width="150" height="150" fill="currentColor" opacity=".15"/>
-        <rect x="0" y="0" width="150" height="150" fill="var(--bg)" stroke="currentColor" stroke-width="2"/>
-        <path d="M0 24H150" stroke="currentColor" stroke-width="2"/>
-        <g fill="currentColor"><circle cx="13" cy="12" r="3.5"/><circle cx="25" cy="12" r="3.5"/><circle cx="37" cy="12" r="3.5"/></g>
-        <rect x="14" y="38" width="80" height="10" fill="currentColor"/>
-        <rect x="14" y="56" width="120" height="6" fill="currentColor" opacity=".3"/>
-        <rect x="14" y="68" width="100" height="6" fill="currentColor" opacity=".3"/>
-        <rect x="14" y="88" width="122" height="40" fill="var(--con)" stroke="currentColor"/>
-        <rect x="22" y="110" width="14" height="12" fill="currentColor"/><rect x="42" y="100" width="14" height="22" fill="currentColor"/><rect x="62" y="94" width="14" height="28" fill="#ffe600" stroke="currentColor"/><rect x="82" y="104" width="14" height="18" fill="currentColor"/>
-        <text x="75" y="180" text-anchor="middle" font-size="17" font-weight="700" fill="currentColor">서비스</text>
-        <text x="75" y="200" text-anchor="middle" font-size="13" fill="currentColor" opacity=".7">API · 웹 배포</text>
-      </g>
-      <!-- arrows -->
-      <g stroke="currentColor" stroke-width="2" fill="none" marker-end="url(#ar)">
-        <path d="M168 135H226"/><path d="M412 135H440"/>
-      </g>
-      <!-- feedback loop -->
-      <path d="M525 290V340H110V255" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#ar)"/>
-      <rect x="230" y="326" width="180" height="28" fill="#ffe600" stroke="currentColor"/>
-      <text x="320" y="345" text-anchor="middle" font-size="14" font-weight="700" fill="#111">사용자 피드백으로 개선</text>
-      <!-- dimension line -->
-      <path d="M40 395H600M40 388V402M600 388V402" stroke="currentColor" stroke-opacity=".6"/>
-      <text x="320" y="390" text-anchor="middle" font-size="12" fill="currentColor" opacity=".7">데이터에서 서비스까지, 처음부터 끝까지</text>
-      </g>
-    </svg></figure>
-  </div></section>
+  </section>
 
-  <section class="stage sk pad" id="skills" aria-label="기술 스택"><div class="in">
-    <div>
-      <div class="k"><b>학습</b>지금까지 익힌 것</div>
-      <h2>기술 스택</h2>
-      <p>React 중심의 화면 개발이 주력이고, AI 과정에서 익힌 Python과 모델 API 연동으로 AI 기능이 들어간 화면까지 만듭니다.</p>
-      <div class="log"><div>반응형, 접근성을 지키는 화면 구현</div><div>AI 모델과 API를 화면에 연결</div><div>Git으로 팀 협업</div></div>
-      <p class="note" style="margin-top:12px"><span class="guess">추측</span> 기술 이름은 세 프로젝트에서 실제로 쓴 것이고, 막대 길이는 임시입니다.</p>
+  <section class="about pad" id="about" data-c="#0a0a0b" data-s="about">
+    <div class="in">
+      <h2>모델이 낸 답을<br>사람이 쓰는<br>화면으로</h2>
+      <div class="sub">
+        <div class="rv"><small>희망 직무</small><strong>프론트엔드 개발</strong><p>React로 화면을 만들고, AI 모델과 API를 화면에 연결합니다.</p></div>
+        <div class="rv"><small>강점</small><strong>API를 이해하는 프론트</strong><p>백엔드 담당 경험이 있어 데이터 흐름까지 보고 화면을 설계합니다.</p></div>
+        <div class="rv"><small>경력 구분</small><strong>신입</strong><p class="note"><span class="guess">추측</span> 소개 문장은 임시입니다.</p></div>
+      </div>
     </div>
-    <div class="groups" id="sk"></div>
-  </div></section>
+  </section>
 
-  <section class="stage pj pad" id="projects" aria-label="프로젝트"><div class="wm" id="wm" aria-hidden="true">Drewary</div><canvas class="p3" id="p3" aria-hidden="true"></canvas><div class="in">
-    <div>
-      <div class="k"><b>추론</b>배운 것으로 만든 것</div>
-      <div class="ptabs" id="ptabs" role="tablist" aria-label="프로젝트 선택"></div>
-      <div id="phead"></div>
-      <div class="plist" id="plist" role="tablist" aria-label="이 프로젝트에서 한 작업"></div>
+  <section class="wk pad" id="work" data-c="#0a0a0b" data-s="about">
+    <div class="in"><h2 class="rv">프로젝트</h2><p class="cnt rv">팀 프로젝트 세 개. 최근 작업부터.</p></div>
+  </section>
+  <div id="pjs"></div>
+
+  <section class="sk pad" id="skills" data-c="#0a0a0b" data-s="skills">
+    <div class="in">
+      <div class="rv"><h2>기술 스택</h2><p>React 중심의 화면 개발이 주력이고, Python과 모델 API 연동으로 AI 기능이 들어간 화면까지 만듭니다.</p><p class="note"><span class="guess">추측</span> 기술 이름은 세 프로젝트에서 실제로 쓴 것이고, 막대 길이는 임시입니다.</p></div>
+      <div class="groups rv" id="sk"></div>
     </div>
-    <article class="detail" id="detail" role="tabpanel" aria-live="polite"></article>
-  </div></section>
+  </section>
 
-  <section class="stage edu pad" id="education" aria-label="교육"><div class="in">
-    <div class="k"><b>검증</b>어디서 배웠나</div>
-    <h2>교육과 자격</h2>
-    <ol class="steps">
-      <li><time>2026 수강 중</time><div><strong>MBC 컴퓨터아카데미 · AI-X 융복합 인재 양성 과정</strong><br>AI 모델링과 웹 서비스 개발을 함께 다루는 과정</div></li>
-      <li><time>졸업</time><div><strong>동국대학교 WISE캠퍼스 · 공공행정경찰학부</strong><br>컴퓨터공학과로 입학해 전공 기초를 공부한 뒤 전과</div></li>
-      <li><time>취득일 입력</time><div><strong>자격증 입력</strong><br>예: 정보처리기사, SQLD, ADsP 중 취득한 것</div></li>
-    </ol>
-    <p class="note" style="margin-top:14px">과정 기간, 졸업 연도, 자격증은 아직 비워 두었습니다.</p>
-  </div></section>
-
-  <section class="stage ct pad" id="contact" aria-label="연락처"><div class="in">
-    <div>
-      <div class="k"><b>배포</b>이제 현장으로</div>
-      <h2>함께 일할<br>준비가 됐습니다</h2>
-      <p>이력서와 자세한 프로젝트 설명은 요청하시면 바로 보내드리겠습니다.</p>
+  <section class="ed pad" id="education" data-c="#111215" data-s="edu">
+    <div class="in">
+      <h2 class="rv">교육</h2>
+      <ol class="steps rv">
+        <li><time>2026 수강 중</time><div><strong>MBC 컴퓨터아카데미 · AI-X 융복합 인재 양성 과정</strong><span>AI 모델링과 웹 서비스 개발을 함께 다루는 과정</span></div></li>
+        <li><time>졸업</time><div><strong>동국대학교 WISE캠퍼스 · 공공행정경찰학부</strong><span>컴퓨터공학과로 입학해 전공 기초를 공부한 뒤 전과</span></div></li>
+        <li><time>취득일 입력</time><div><strong>자격증 입력</strong><span>예: 정보처리기사, SQLD, ADsP 중 취득한 것</span></div></li>
+      </ol>
+      <p class="note" style="margin-top:14px">과정 기간, 졸업 연도, 자격증은 아직 비워 두었습니다.</p>
     </div>
-    <div class="clist" id="cl"></div>
-  </div></section>
+  </section>
+
+  <section class="ct pad" id="contact" data-c="#1f45ff" data-s="contact">
+    <div class="in">
+      <h2 class="rv">함께 일할<br>준비가 됐습니다</h2>
+      <div class="rv" style="display:flex;flex-wrap:wrap;gap:14px;align-items:center"><a class="mail" id="cm" href="mailto:shinple0309@gmail.com">shinple0309@gmail.com</a><button type="button" class="cp" data-c="m">복사</button></div>
+      <div class="clist" id="cl"></div>
+    </div>
+  </section>
 </main>
-
-<footer class="pad">
-  <button class="nav" id="prev" aria-label="이전 단계">←</button>
-  <span id="count">1 / 5</span>
-  <span id="lbl">입력 · 소개</span>
-  <span class="hint">← → 키, 마우스 휠로 이동</span>
-  <button class="nav" id="next" aria-label="다음 단계" style="margin-left:auto">→</button>
-</footer>
+<footer class="pad"><span>© 2026 신정욱</span><span>프론트엔드 개발자 포트폴리오</span></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const ST=[['입력','소개','intro'],['학습','기술','skills'],['추론','프로젝트','projects'],['검증','교육','education'],['배포','연락처','contact']];
 const $=i=>document.getElementById(i);
-const track=$('track'),stages=[...document.querySelectorAll('.stage')];
-$('rail').insertAdjacentHTML('beforeend',ST.map((s,i)=>`<button data-go="${i}" aria-label="${s[1]}"><i></i><span><small>${s[0]}</small>${s[1]}</span></button>`).join(''));
-const rb=[...$('rail').querySelectorAll('button')];
-
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const LOGO={"p":[[[[2.291,0.021],[2.284,0.035],[2.275,0.042],[2.251,0.045],[2.239,0.04],[2.225,0.026],[2.195,-0.033],[2.146,-0.087],[2.059,-0.153],[2.021,-0.169],[2.019,-0.15],[2.056,0.052],[2.063,0.07],[2.075,0.148],[2.082,0.169],[2.082,0.192],[2.068,0.218],[2.056,0.228],[2.031,0.237],[2.005,0.237],[1.979,0.228],[1.953,0.202],[1.866,0.028],[1.796,-0.08],[1.758,-0.115],[1.732,-0.117],[1.716,-0.099],[1.716,-0.002],[1.737,0.085],[1.772,0.174],[1.772,0.2],[1.763,0.218],[1.737,0.237],[1.69,0.239],[1.655,0.221],[1.634,0.195],[1.606,0.134],[1.589,0.082],[1.575,-0.002],[1.538,-0.063],[1.493,-0.122],[1.462,-0.153],[1.43,-0.174],[1.401,-0.178],[1.394,-0.176],[1.38,-0.157],[1.38,-0.101],[1.387,-0.068],[1.408,-0.009],[1.472,0.108],[1.472,0.15],[1.453,0.174],[1.437,0.183],[1.317,0.192],[1.293,0.202],[1.289,0.211],[1.303,0.239],[1.31,0.265],[1.31,0.289],[1.303,0.308],[1.286,0.324],[1.27,0.331],[1.23,0.333],[1.19,0.315],[1.164,0.289],[1.148,0.263],[1.136,0.232],[1.138,0.181],[1.155,0.153],[1.178,0.134],[1.162,0.087],[1.134,0.028],[1.087,-0.052],[1.049,-0.099],[1.007,-0.136],[0.979,-0.136],[0.965,-0.117],[0.962,-0.101],[0.965,-0.04],[0.977,0.009],[1.026,0.143],[1.021,0.178],[1.005,0.197],[0.972,0.209],[0.953,0.209],[0.913,0.195],[0.876,0.228],[0.836,0.239],[0.789,0.239],[0.751,0.23],[0.704,0.209],[0.655,0.176],[0.582,0.101],[0.545,0.042],[0.531,0.033],[0.514,0.033],[0.493,0.04],[0.484,0.049],[0.505,0.124],[0.509,0.167],[0.505,0.216],[0.491,0.239],[0.472,0.254],[0.451,0.261],[0.418,0.258],[0.39,0.239],[0.376,0.214],[0.376,0.185],[0.392,0.15],[0.399,0.117],[0.394,0.047],[0.376,-0.021],[0.357,-0.063],[0.329,-0.11],[0.286,-0.153],[0.27,-0.155],[0.261,-0.148],[0.251,-0.127],[0.244,-0.073],[0.246,-0.023],[0.261,0.04],[0.261,0.056],[0.27,0.085],[0.27,0.113],[0.251,0.143],[0.232,0.155],[0.218,0.157],[0.181,0.155],[0.155,0.138],[0.141,0.115],[0.094,-0.007],[0.045,-0.099],[0.0,-0.153],[-0.016,-0.155],[-0.023,-0.148],[-0.031,-0.129],[-0.031,-0.066],[-0.021,-0.007],[-0.002,0.063],[0.033,0.143],[0.042,0.183],[0.035,0.202],[0.019,0.218],[-0.009,0.23],[-0.045,0.23],[-0.08,0.214],[-0.094,0.202],[-0.11,0.178],[-0.141,0.11],[-0.169,-0.002],[-0.218,-0.068],[-0.289,-0.136],[-0.343,-0.171],[-0.397,-0.19],[-0.423,-0.19],[-0.446,-0.181],[-0.469,-0.148],[-0.474,-0.124],[-0.474,-0.085],[-0.465,-0.077],[-0.437,-0.075],[-0.383,-0.059],[-0.345,-0.038],[-0.298,-0.002],[-0.265,0.033],[-0.246,0.061],[-0.228,0.099],[-0.221,0.131],[-0.221,0.171],[-0.228,0.192],[-0.251,0.221],[-0.289,0.239],[-0.345,0.244],[-0.385,0.239],[-0.434,0.221],[-0.495,0.181],[-0.538,0.138],[-0.57,0.094],[-0.601,0.035],[-0.62,-0.031],[-0.624,-0.092],[-0.669,-0.157],[-0.718,-0.211],[-0.758,-0.237],[-0.777,-0.237],[-0.791,-0.225],[-0.798,-0.2],[-0.789,-0.134],[-0.751,-0.038],[-0.697,0.059],[-0.688,0.089],[-0.69,0.108],[-0.697,0.124],[-0.725,0.146],[-0.826,0.155],[-0.862,0.164],[-0.866,0.169],[-0.866,0.181],[-0.854,0.202],[-0.847,0.228],[-0.852,0.254],[-0.876,0.284],[-0.901,0.293],[-0.925,0.293],[-0.951,0.286],[-0.969,0.275],[-1.002,0.237],[-1.012,0.216],[-1.019,0.174],[-1.014,0.143],[-1.002,0.122],[-0.986,0.108],[-0.986,0.094],[-1.023,0.021],[-1.092,-0.094],[-1.155,-0.185],[-1.23,-0.272],[-1.235,-0.296],[-1.223,-0.312],[-1.197,-0.317],[-1.171,-0.305],[-1.136,-0.27],[-1.045,-0.148],[-0.915,0.073],[-0.892,0.073],[-0.862,0.066],[-0.854,0.061],[-0.854,0.052],[-0.901,-0.04],[-0.93,-0.124],[-0.937,-0.171],[-0.934,-0.228],[-0.92,-0.275],[-0.901,-0.303],[-0.878,-0.324],[-0.84,-0.34],[-0.786,-0.34],[-0.737,-0.322],[-0.702,-0.296],[-0.664,-0.258],[-0.615,-0.19],[-0.603,-0.197],[-0.582,-0.237],[-0.556,-0.263],[-0.521,-0.284],[-0.491,-0.293],[-0.434,-0.296],[-0.411,-0.293],[-0.373,-0.282],[-0.336,-0.265],[-0.27,-0.218],[-0.176,-0.117],[-0.169,-0.124],[-0.169,-0.16],[-0.16,-0.202],[-0.148,-0.23],[-0.117,-0.268],[-0.092,-0.284],[-0.04,-0.289],[-0.019,-0.284],[0.009,-0.268],[0.056,-0.218],[0.115,-0.115],[0.122,-0.12],[0.124,-0.146],[0.138,-0.192],[0.16,-0.23],[0.174,-0.244],[0.214,-0.265],[0.268,-0.265],[0.322,-0.237],[0.373,-0.183],[0.42,-0.108],[0.465,-0.012],[0.498,-0.014],[0.509,-0.021],[0.488,-0.094],[0.486,-0.117],[0.488,-0.174],[0.498,-0.204],[0.526,-0.249],[0.566,-0.275],[0.594,-0.282],[0.624,-0.282],[0.657,-0.272],[0.7,-0.246],[0.751,-0.195],[0.829,-0.089],[0.833,-0.092],[0.836,-0.155],[0.845,-0.185],[0.866,-0.221],[0.899,-0.246],[0.934,-0.256],[0.962,-0.254],[0.988,-0.246],[1.035,-0.218],[1.068,-0.188],[1.106,-0.143],[1.162,-0.061],[1.218,0.042],[1.242,0.101],[1.251,0.11],[1.3,0.103],[1.31,0.094],[1.268,0.007],[1.265,-0.009],[1.249,-0.047],[1.237,-0.108],[1.239,-0.188],[1.261,-0.235],[1.289,-0.263],[1.331,-0.282],[1.385,-0.282],[1.411,-0.275],[1.448,-0.256],[1.491,-0.223],[1.528,-0.183],[1.58,-0.115],[1.587,-0.12],[1.596,-0.155],[1.622,-0.192],[1.643,-0.209],[1.676,-0.221],[1.721,-0.221],[1.761,-0.209],[1.8,-0.181],[1.838,-0.141],[1.901,-0.042],[1.906,-0.047],[1.906,-0.056],[1.897,-0.085],[1.887,-0.148],[1.869,-0.209],[1.866,-0.23],[1.854,-0.242],[1.643,-0.305],[1.547,-0.343],[1.451,-0.39],[1.369,-0.441],[1.329,-0.472],[1.277,-0.521],[1.242,-0.568],[1.221,-0.61],[1.207,-0.676],[1.211,-0.725],[1.23,-0.765],[1.265,-0.8],[1.319,-0.826],[1.371,-0.836],[1.425,-0.836],[1.514,-0.819],[1.606,-0.782],[1.711,-0.716],[1.784,-0.653],[1.871,-0.549],[1.93,-0.455],[1.979,-0.345],[2.0,-0.263],[2.014,-0.251],[2.068,-0.228],[2.115,-0.2],[2.183,-0.148],[2.23,-0.101],[2.27,-0.047],[2.289,-0.012]],[[[1.831,-0.326],[1.831,-0.34],[1.803,-0.408],[1.754,-0.498],[1.688,-0.582],[1.617,-0.65],[1.561,-0.69],[1.488,-0.725],[1.453,-0.735],[1.385,-0.735],[1.366,-0.728],[1.343,-0.707],[1.331,-0.681],[1.331,-0.653],[1.343,-0.615],[1.376,-0.566],[1.427,-0.514],[1.498,-0.462],[1.603,-0.406],[1.763,-0.343],[1.81,-0.331],[1.822,-0.324]],[[0.857,0.146],[0.871,0.131],[0.871,0.108],[0.798,-0.016],[0.735,-0.101],[0.685,-0.153],[0.667,-0.164],[0.648,-0.162],[0.636,-0.148],[0.638,-0.08],[0.664,-0.012],[0.704,0.056],[0.749,0.108],[0.789,0.136],[0.815,0.148]],[[-0.317,0.157],[-0.303,0.141],[-0.303,0.12],[-0.331,0.073],[-0.354,0.047],[-0.392,0.016],[-0.444,-0.012],[-0.458,-0.014],[-0.462,-0.009],[-0.462,-0.0],[-0.451,0.033],[-0.413,0.099],[-0.366,0.146],[-0.343,0.157]]]],[[[-1.711,0.559],[-1.756,0.561],[-1.789,0.549],[-1.812,0.526],[-1.831,0.498],[-1.925,0.289],[-2.019,0.042],[-2.075,-0.16],[-2.089,-0.265],[-2.087,-0.336],[-2.075,-0.378],[-2.049,-0.408],[-2.023,-0.423],[-1.979,-0.423],[-1.965,-0.415],[-1.946,-0.392],[-1.946,-0.331],[-1.937,-0.277],[-1.89,-0.11],[-1.765,0.23],[-1.664,0.465],[-1.664,0.516],[-1.685,0.545]],[]],[[[-1.232,0.589],[-1.305,0.641],[-1.39,0.681],[-1.453,0.7],[-1.577,0.718],[-1.669,0.718],[-1.761,0.709],[-1.899,0.681],[-1.967,0.66],[-2.054,0.624],[-2.115,0.594],[-2.171,0.559],[-2.228,0.514],[-2.263,0.479],[-2.291,0.441],[-2.31,0.406],[-2.319,0.373],[-2.319,0.331],[-2.308,0.303],[-2.293,0.289],[-2.277,0.279],[-2.249,0.277],[-2.232,0.284],[-2.218,0.298],[-2.207,0.331],[-2.188,0.364],[-2.141,0.418],[-2.082,0.465],[-1.977,0.523],[-1.878,0.561],[-1.779,0.587],[-1.702,0.599],[-1.596,0.601],[-1.54,0.596],[-1.472,0.58],[-1.418,0.556],[-1.371,0.526],[-1.329,0.484],[-1.298,0.437],[-1.279,0.394],[-1.268,0.345],[-1.263,0.296],[-1.263,0.239],[-1.27,0.178],[-1.286,0.113],[-1.317,0.031],[-1.364,-0.056],[-1.406,-0.115],[-1.465,-0.183],[-1.526,-0.239],[-1.636,-0.322],[-1.737,-0.378],[-1.857,-0.425],[-1.944,-0.446],[-2.052,-0.451],[-2.087,-0.446],[-2.115,-0.437],[-2.143,-0.423],[-2.16,-0.406],[-2.164,-0.392],[-2.16,-0.347],[-2.164,-0.338],[-2.181,-0.324],[-2.19,-0.322],[-2.223,-0.324],[-2.254,-0.347],[-2.263,-0.366],[-2.268,-0.408],[-2.254,-0.448],[-2.214,-0.493],[-2.174,-0.519],[-2.136,-0.535],[-2.099,-0.547],[-2.04,-0.556],[-1.913,-0.554],[-1.789,-0.528],[-1.73,-0.509],[-1.638,-0.472],[-1.5,-0.397],[-1.383,-0.31],[-1.284,-0.211],[-1.207,-0.103],[-1.157,-0.012],[-1.12,0.087],[-1.101,0.16],[-1.092,0.218],[-1.092,0.319],[-1.11,0.408],[-1.138,0.474],[-1.183,0.54]],[]]],"r":[[[[1.805,0.819],[1.775,0.822],[1.742,0.803],[1.718,0.772],[1.709,0.744],[1.7,0.73],[1.681,0.678],[1.678,0.66],[1.671,0.648],[1.643,0.533],[1.643,0.491],[1.65,0.479],[1.669,0.465],[1.704,0.467],[1.735,0.493],[1.772,0.57],[1.829,0.709],[1.84,0.746],[1.843,0.777],[1.829,0.805]],[]]],"y":[[[[2.113,0.685],[2.087,0.704],[2.052,0.704],[2.035,0.7],[2.005,0.681],[1.962,0.646],[1.962,0.638],[1.951,0.634],[1.904,0.587],[1.901,0.577],[1.892,0.573],[1.892,0.568],[1.873,0.552],[1.833,0.5],[1.833,0.488],[1.822,0.481],[1.819,0.474],[1.822,0.444],[1.826,0.434],[1.845,0.427],[1.88,0.434],[1.93,0.467],[2.056,0.57],[2.096,0.608],[2.117,0.641],[2.122,0.657],[2.117,0.669],[2.12,0.676]],[]]],"g":[[[[2.235,0.453],[2.216,0.472],[2.192,0.479],[2.164,0.477],[2.122,0.465],[2.106,0.455],[2.092,0.453],[2.087,0.446],[2.073,0.446],[1.981,0.406],[1.977,0.399],[1.965,0.397],[1.941,0.376],[1.937,0.366],[1.937,0.343],[1.948,0.326],[1.965,0.319],[1.981,0.319],[2.077,0.345],[2.085,0.354],[2.108,0.354],[2.195,0.383],[2.218,0.397],[2.232,0.413],[2.237,0.427]],[]]]};
+const SYM={"p":[[[[0.277,0.002],[0.255,0.011],[0.233,0.009],[0.219,0.002],[0.203,-0.017],[0.192,-0.045],[0.164,-0.175],[0.155,-0.205],[0.146,-0.222],[0.141,-0.222],[0.135,-0.205],[0.116,-0.119],[0.106,-0.095],[0.094,-0.085],[0.075,-0.083],[0.058,-0.097],[0.028,-0.182],[0.013,-0.216],[0.0,-0.233],[-0.006,-0.219],[-0.009,-0.171],[-0.009,-0.056],[-0.016,-0.033],[-0.027,-0.019],[-0.05,-0.006],[-0.077,-0.009],[-0.095,-0.022],[-0.108,-0.042],[-0.113,-0.059],[-0.117,-0.102],[-0.117,-0.196],[-0.111,-0.258],[-0.099,-0.319],[-0.088,-0.346],[-0.069,-0.369],[-0.053,-0.379],[-0.039,-0.382],[-0.019,-0.38],[0.0,-0.372],[0.013,-0.363],[0.036,-0.333],[0.063,-0.283],[0.069,-0.291],[0.075,-0.319],[0.085,-0.343],[0.097,-0.362],[0.113,-0.374],[0.139,-0.382],[0.158,-0.379],[0.178,-0.368],[0.196,-0.351],[0.21,-0.33],[0.243,-0.26],[0.261,-0.207],[0.29,-0.106],[0.299,-0.041],[0.294,-0.02]],[]],[[[-1.15,0.684],[-1.164,0.648],[-1.167,0.624],[-1.164,0.59],[-1.153,0.562],[-1.128,0.532],[-1.089,0.509],[-1.058,0.499],[-1.009,0.495],[-1.006,0.491],[-1.005,0.474],[-1.006,0.427],[-1.014,0.357],[-1.034,0.227],[-1.075,-0.0],[-1.08,-0.014],[-1.08,-0.025],[-1.089,-0.064],[-1.089,-0.075],[-1.094,-0.088],[-1.117,-0.228],[-1.122,-0.243],[-1.127,-0.282],[-1.16,-0.454],[-1.16,-0.465],[-1.169,-0.502],[-1.197,-0.543],[-1.21,-0.571],[-1.221,-0.617],[-1.221,-0.648],[-1.216,-0.674],[-1.207,-0.704],[-1.188,-0.739],[-1.172,-0.759],[-1.144,-0.787],[-1.121,-0.806],[-1.059,-0.839],[-1.008,-0.858],[-0.931,-0.876],[-0.795,-0.895],[-0.681,-0.905],[-0.574,-0.909],[-0.332,-0.909],[-0.135,-0.898],[-0.011,-0.886],[0.047,-0.876],[0.111,-0.872],[0.244,-0.853],[0.385,-0.825],[0.545,-0.778],[0.687,-0.721],[0.798,-0.665],[0.903,-0.599],[0.991,-0.529],[1.03,-0.491],[1.066,-0.451],[1.092,-0.416],[1.121,-0.372],[1.163,-0.285],[1.191,-0.196],[1.2,-0.15],[1.205,-0.11],[1.205,-0.041],[1.2,-0.02],[1.189,0.002],[1.174,0.016],[1.153,0.022],[1.135,0.02],[1.121,0.014],[1.106,-0.0],[1.099,-0.014],[1.078,-0.083],[1.055,-0.13],[1.036,-0.155],[1.017,-0.174],[1.005,-0.182],[0.989,-0.185],[0.983,-0.183],[0.975,-0.175],[0.967,-0.149],[0.97,-0.1],[0.984,-0.053],[0.987,-0.016],[0.981,-0.0],[0.967,0.014],[0.959,0.019],[0.948,0.02],[0.931,0.019],[0.912,0.009],[0.9,-0.003],[0.883,-0.033],[0.869,-0.072],[0.858,-0.147],[0.859,-0.189],[0.869,-0.225],[0.878,-0.246],[0.9,-0.271],[0.912,-0.28],[0.936,-0.29],[0.973,-0.291],[0.992,-0.288],[1.023,-0.275],[1.049,-0.258],[1.05,-0.264],[1.019,-0.319],[0.983,-0.362],[0.945,-0.39],[0.914,-0.402],[0.89,-0.402],[0.87,-0.391],[0.862,-0.371],[0.862,-0.349],[0.858,-0.341],[0.84,-0.327],[0.833,-0.324],[0.809,-0.324],[0.779,-0.34],[0.768,-0.352],[0.757,-0.372],[0.751,-0.397],[0.751,-0.418],[0.756,-0.441],[0.765,-0.462],[0.782,-0.485],[0.809,-0.509],[0.746,-0.554],[0.689,-0.587],[0.568,-0.643],[0.451,-0.685],[0.335,-0.717],[0.246,-0.736],[0.144,-0.751],[0.064,-0.761],[-0.059,-0.77],[-0.236,-0.772],[-0.291,-0.77],[-0.402,-0.761],[-0.468,-0.751],[-0.509,-0.742],[-0.543,-0.723],[-0.556,-0.71],[-0.562,-0.693],[-0.56,-0.67],[-0.534,-0.612],[-0.523,-0.577],[-0.52,-0.551],[-0.52,-0.52],[-0.523,-0.499],[-0.541,-0.444],[-0.565,-0.41],[-0.599,-0.376],[-0.629,-0.354],[-0.674,-0.329],[-0.734,-0.305],[-0.764,-0.286],[-0.779,-0.271],[-0.79,-0.252],[-0.8,-0.221],[-0.801,-0.2],[-0.8,-0.106],[-0.786,0.008],[-0.692,0.556],[-0.676,0.613],[-0.657,0.654],[-0.64,0.679],[-0.613,0.706],[-0.595,0.72],[-0.551,0.742],[-0.491,0.757],[-0.415,0.765],[-0.313,0.765],[-0.203,0.757],[-0.064,0.739],[0.05,0.715],[0.15,0.687],[0.241,0.654],[0.34,0.607],[0.421,0.559],[0.513,0.49],[0.573,0.437],[0.643,0.363],[0.717,0.268],[0.764,0.191],[0.786,0.171],[0.811,0.163],[0.829,0.164],[0.847,0.171],[0.867,0.189],[0.875,0.207],[0.876,0.227],[0.862,0.269],[0.834,0.326],[0.797,0.385],[0.762,0.432],[0.717,0.487],[0.629,0.573],[0.573,0.62],[0.526,0.654],[0.48,0.684],[0.399,0.731],[0.296,0.779],[0.18,0.822],[0.114,0.84],[0.03,0.859],[-0.05,0.873],[-0.167,0.887],[-0.296,0.897],[-0.397,0.9],[-0.529,0.897],[-0.637,0.887],[-0.743,0.873],[-0.892,0.84],[-0.998,0.803],[-1.053,0.775],[-1.1,0.742],[-1.122,0.721]],[[[-0.865,-0.397],[-0.842,-0.394],[-0.797,-0.397],[-0.778,-0.402],[-0.746,-0.416],[-0.72,-0.435],[-0.698,-0.457],[-0.685,-0.476],[-0.671,-0.51],[-0.668,-0.531],[-0.668,-0.565],[-0.673,-0.588],[-0.687,-0.621],[-0.704,-0.646],[-0.734,-0.674],[-0.782,-0.7],[-0.822,-0.706],[-0.859,-0.704],[-0.894,-0.695],[-0.917,-0.684],[-0.936,-0.671],[-0.959,-0.649],[-0.977,-0.624],[-0.992,-0.587],[-0.995,-0.563],[-0.992,-0.518],[-0.987,-0.501],[-0.97,-0.468],[-0.959,-0.454],[-0.925,-0.423],[-0.897,-0.407]]]]],"r":[[[[0.809,-0.0],[0.779,0.006],[0.756,0.005],[0.742,-0.0],[0.725,-0.009],[0.692,-0.044],[0.689,-0.042],[0.687,-0.025],[0.679,-0.005],[0.657,0.009],[0.631,0.009],[0.617,0.002],[0.604,-0.013],[0.595,-0.045],[0.592,-0.106],[0.596,-0.302],[0.606,-0.343],[0.623,-0.363],[0.642,-0.369],[0.659,-0.365],[0.679,-0.347],[0.685,-0.336],[0.693,-0.308],[0.698,-0.219],[0.703,-0.189],[0.714,-0.153],[0.726,-0.128],[0.737,-0.114],[0.756,-0.099],[0.77,-0.097],[0.775,-0.102],[0.775,-0.113],[0.782,-0.125],[0.79,-0.13],[0.809,-0.131],[0.829,-0.122],[0.84,-0.11],[0.848,-0.094],[0.851,-0.08],[0.851,-0.056],[0.848,-0.042],[0.836,-0.02]],[]],[[[-0.448,-0.003],[-0.465,0.002],[-0.491,0.002],[-0.518,-0.005],[-0.559,-0.033],[-0.576,-0.053],[-0.579,-0.052],[-0.579,-0.023],[-0.59,-0.003],[-0.61,0.009],[-0.64,0.009],[-0.656,-0.0],[-0.671,-0.019],[-0.681,-0.045],[-0.69,-0.091],[-0.696,-0.164],[-0.695,-0.222],[-0.685,-0.264],[-0.671,-0.291],[-0.651,-0.313],[-0.623,-0.332],[-0.598,-0.343],[-0.59,-0.343],[-0.582,-0.316],[-0.579,-0.232],[-0.574,-0.205],[-0.56,-0.163],[-0.543,-0.135],[-0.52,-0.111],[-0.496,-0.102],[-0.488,-0.111],[-0.487,-0.125],[-0.477,-0.135],[-0.468,-0.139],[-0.451,-0.139],[-0.429,-0.128],[-0.41,-0.105],[-0.402,-0.077],[-0.407,-0.044],[-0.418,-0.025],[-0.429,-0.014]],[]],[[[-0.199,0.624],[-0.207,0.637],[-0.228,0.656],[-0.26,0.67],[-0.285,0.676],[-0.324,0.676],[-0.36,0.667],[-0.385,0.653],[-0.437,0.653],[-0.46,0.648],[-0.485,0.638],[-0.515,0.621],[-0.541,0.596],[-0.563,0.565],[-0.571,0.543],[-0.59,0.524],[-0.603,0.49],[-0.603,0.474],[-0.596,0.452],[-0.582,0.433],[-0.562,0.419],[-0.491,0.401],[-0.441,0.401],[-0.416,0.405],[-0.379,0.419],[-0.335,0.448],[-0.286,0.496],[-0.239,0.52],[-0.211,0.545],[-0.199,0.563],[-0.194,0.577],[-0.192,0.603]],[]]],"y":[[[[-0.219,-0.009],[-0.266,-0.009],[-0.283,-0.014],[-0.316,-0.03],[-0.343,-0.049],[-0.362,-0.067],[-0.383,-0.095],[-0.402,-0.128],[-0.408,-0.15],[-0.412,-0.152],[-0.418,-0.169],[-0.429,-0.228],[-0.427,-0.277],[-0.421,-0.302],[-0.418,-0.304],[-0.413,-0.322],[-0.408,-0.326],[-0.408,-0.33],[-0.394,-0.351],[-0.391,-0.351],[-0.39,-0.355],[-0.387,-0.355],[-0.385,-0.36],[-0.382,-0.36],[-0.372,-0.371],[-0.34,-0.388],[-0.329,-0.388],[-0.316,-0.393],[-0.263,-0.393],[-0.255,-0.388],[-0.241,-0.387],[-0.221,-0.379],[-0.186,-0.358],[-0.167,-0.343],[-0.152,-0.326],[-0.141,-0.304],[-0.138,-0.302],[-0.135,-0.274],[-0.139,-0.26],[-0.152,-0.246],[-0.158,-0.243],[-0.163,-0.244],[-0.167,-0.239],[-0.18,-0.239],[-0.192,-0.244],[-0.23,-0.277],[-0.257,-0.291],[-0.288,-0.293],[-0.297,-0.29],[-0.311,-0.279],[-0.324,-0.257],[-0.322,-0.249],[-0.286,-0.243],[-0.26,-0.233],[-0.213,-0.21],[-0.167,-0.169],[-0.15,-0.139],[-0.144,-0.117],[-0.144,-0.088],[-0.147,-0.069],[-0.153,-0.056],[-0.172,-0.036],[-0.172,-0.033],[-0.185,-0.023],[-0.203,-0.014],[-0.214,-0.014]],[[[-0.225,-0.097],[-0.224,-0.11],[-0.228,-0.122],[-0.255,-0.149],[-0.293,-0.167],[-0.315,-0.174],[-0.321,-0.171],[-0.315,-0.152],[-0.3,-0.127],[-0.28,-0.103],[-0.263,-0.092],[-0.247,-0.088],[-0.235,-0.089]]]],[[[-0.113,0.499],[-0.111,0.468],[-0.1,0.448],[-0.086,0.433],[-0.081,0.433],[-0.078,0.429],[-0.052,0.419],[-0.025,0.405],[-0.006,0.401],[0.038,0.399],[0.056,0.401],[0.092,0.41],[0.127,0.427],[0.167,0.433],[0.2,0.449],[0.221,0.468],[0.23,0.484],[0.235,0.501],[0.233,0.529],[0.228,0.532],[0.23,0.537],[0.219,0.554],[0.202,0.57],[0.169,0.587],[0.156,0.587],[0.15,0.592],[0.103,0.592],[0.074,0.604],[0.05,0.606],[0.049,0.609],[0.031,0.61],[-0.016,0.601],[-0.05,0.582],[-0.067,0.565],[-0.077,0.548],[-0.099,0.527]],[]]],"g":[[[[0.499,-0.005],[0.471,0.002],[0.44,-0.0],[0.402,-0.016],[0.377,-0.033],[0.347,-0.064],[0.31,-0.125],[0.286,-0.194],[0.28,-0.233],[0.279,-0.269],[0.283,-0.304],[0.297,-0.338],[0.316,-0.362],[0.336,-0.374],[0.372,-0.377],[0.402,-0.368],[0.432,-0.346],[0.471,-0.299],[0.488,-0.343],[0.504,-0.358],[0.52,-0.365],[0.541,-0.365],[0.554,-0.36],[0.576,-0.34],[0.584,-0.318],[0.581,-0.293],[0.571,-0.282],[0.559,-0.274],[0.552,-0.261],[0.548,-0.241],[0.548,-0.189],[0.556,-0.124],[0.552,-0.074],[0.537,-0.036],[0.521,-0.019]],[[[0.462,-0.11],[0.469,-0.117],[0.469,-0.131],[0.454,-0.183],[0.437,-0.218],[0.419,-0.244],[0.399,-0.263],[0.385,-0.268],[0.374,-0.257],[0.372,-0.225],[0.379,-0.194],[0.388,-0.169],[0.408,-0.136],[0.427,-0.117],[0.448,-0.108]]]],[[[0.244,0.354],[0.239,0.34],[0.239,0.318],[0.254,0.286],[0.294,0.25],[0.321,0.238],[0.343,0.232],[0.387,0.23],[0.408,0.235],[0.43,0.23],[0.468,0.232],[0.501,0.247],[0.518,0.264],[0.529,0.285],[0.529,0.321],[0.516,0.344],[0.495,0.366],[0.479,0.376],[0.451,0.385],[0.43,0.404],[0.404,0.418],[0.388,0.423],[0.357,0.424],[0.327,0.418],[0.297,0.397],[0.285,0.394],[0.263,0.38],[0.254,0.371]],[]]]};
+const pth=(sh,sx,ox,oy)=>sh.map(([o,hs])=>[o,...hs].map(r=>'M'+r.map(([x,y])=>(x*sx+ox).toFixed(1)+' '+(-y*sx+oy).toFixed(1)).join('L')+'Z').join('')).join('');
+const symSvg=()=>`<svg viewBox="0 0 300 120"><g fill-rule="evenodd"><path d="${pth(SYM.p,52,82,60)}" fill="#3d2580"/><path d="${pth(SYM.r,52,82,60)}" fill="#f15f45"/><path d="${pth(SYM.y,52,82,60)}" fill="#f6a81c"/><path d="${pth(SYM.g,52,82,60)}" fill="#4aa88e"/></g><g fill-rule="evenodd"><path d="${pth(LOGO.p,22,228,60)}" fill="#2d1a78"/><path d="${pth(LOGO.r,22,228,60)}" fill="#f15f45"/><path d="${pth(LOGO.y,22,228,60)}" fill="#f6a81c"/><path d="${pth(LOGO.g,22,228,60)}" fill="#4aa88e"/></g><text x="82" y="118" font-size="10" text-anchor="middle" fill="#666">심볼 로고</text><text x="228" y="118" font-size="10" text-anchor="middle" fill="#666">워드로고</text></svg>`;
+const logoSvg=()=>{const d=sh=>sh.map(([o,hs])=>[o,...hs].map(r=>'M'+r.map(([x,y])=>(x*40+130).toFixed(1)+' '+(-y*40+50).toFixed(1)).join('L')+'Z').join('')).join('');
+ return `<svg viewBox="0 0 260 100"><path d="${d(LOGO.p)}" fill="#2d1a78" fill-rule="evenodd"/><path d="${d(LOGO.r)}" fill="#f15f45"/><path d="${d(LOGO.y)}" fill="#f6a81c"/><path d="${d(LOGO.g)}" fill="#4aa88e"/></svg>`};
 const DW=[
  {t:'브랜드 로고와 컬러',m:'브랜딩',r:['물감 팔레트를 알파벳 D 모양으로 만든 심볼 로고(팔레트 D)를 기획하고 시안 제작, 워드마크까지 디자인','팔레트 위 물감 세 방울(빨강, 노랑, 초록)을 서비스 전체 포인트 컬러로 정해 워드마크, 버튼 아이콘, 그래프에 같은 색을 써서 화면 톤을 통일','푸터에 로고 문구, 슬로건, 팀원 이름과 역할 정리'],c:['#f15f45','#f6a81c','#4aa88e'],i:'logo'},
  {t:'일기 쓰기 화면 개편',m:'DiaryEditor',r:['텍스트/그림 일기 전환 토글을 없애고 [취소] [그림 생성하기] [저장하기] 세 버튼으로 단순화. 그림 없이 저장하면 텍스트 일기, 그림을 생성하면 그림 일기','생성한 그림은 X로 지우고, 이미 저장된 그림을 지울 때는 확인 창 표시. 그림 일기를 텍스트 일기로 바꿔 저장하면 백엔드에서 Storage 파일도 함께 삭제','[그림 생성하기] 버튼에 브랜드 3색 팔레트 아이콘(SVG)을 직접 그리고, 남은 생성 횟수와 호버, 생성 중 움직임을 넣음','일기 글씨체 교체(고운돋움 → 싱글데이)'],c:['React','SVG','UX 단순화'],i:'editor'},
@@ -382,6 +231,7 @@ const I={
  imgfit:'<svg viewBox="0 0 220 120"><g transform="translate(12,12)"><rect width="56" height="90" fill="var(--bg)" stroke="currentColor" stroke-width="1.5"/><rect x="8" y="4" width="40" height="52" fill="#ff7a45"/><rect x="5" y="66" width="40" height="5" fill="currentColor"/></g><g transform="translate(74,12)"><rect width="56" height="90" fill="var(--bg)" stroke="currentColor" stroke-width="1.5"/><rect y="10" width="56" height="18" fill="#1b9aaa"/><rect x="5" y="40" width="40" height="5" fill="currentColor"/></g><path d="M12 108L130 108M140 60H156" stroke="currentColor" stroke-width="2"/><path d="M151 54L158 60L151 66" fill="none" stroke="currentColor" stroke-width="2"/><g transform="translate(164,12)"><rect width="46" height="90" fill="var(--bg)" stroke="currentColor" stroke-width="2"/><rect width="46" height="40" fill="#1b9aaa"/><rect width="23" height="40" fill="#ff7a45"/><rect x="5" y="50" width="30" height="5" fill="currentColor"/></g><text x="187" y="116" font-size="9" text-anchor="middle" fill="currentColor">object-fit</text></svg>',
  learn:'<svg viewBox="0 0 220 120"><g font-size="11" font-weight="700" text-anchor="middle"><rect x="10" y="40" width="54" height="40" fill="currentColor"/><text x="37" y="64" fill="var(--bg)">Flask</text><rect x="84" y="40" width="54" height="40" fill="#ffe600" stroke="currentColor" stroke-width="2"/><text x="111" y="64" fill="#111">Jinja2</text><rect x="158" y="40" width="54" height="40" fill="var(--bg)" stroke="currentColor" stroke-width="2"/><text x="185" y="64" fill="currentColor">화면</text></g><path d="M64 60H82M138 60H156" stroke="currentColor" stroke-width="2"/><path d="M76 54L82 60L76 66M150 54L156 60L150 66" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
  perf:'<svg viewBox="0 0 220 120"><text x="14" y="26" font-size="12" fill="currentColor">개선 전 마이페이지 로딩</text><rect x="14" y="32" width="192" height="18" fill="#f15f45"/><text x="200" y="45" font-size="12" font-weight="700" fill="#111" text-anchor="end">약 2.7초</text><text x="14" y="78" font-size="12" fill="currentColor">개선 후 가장 느린 요청</text><rect x="14" y="84" width="47" height="18" fill="#4aa88e"/><text x="68" y="97" font-size="12" font-weight="700" fill="currentColor">약 0.66초</text></svg>'};
+I.logo=symSvg();
 const FIR=[
  {t:'공공데이터 자동 수집',m:'공공데이터 API 3종',r:['공공데이터 API 3종을 연동하고 주기별 자동 수집 시스템 구축','밀도 기반 시간 분할 조회 알고리즘으로 모의 환경에서 운항 API 호출량 약 33% 절감','수집에 실패해도 기존 정상 데이터를 지키는 예외 처리와 복구 구조'],c:['REST API','스케줄 수집'],i:'collect'},
  {t:'데이터 정제와 검증',m:'데이터 엔지니어링',r:['결측과 중복 검증, 수집 이력 관리, 무결성 검증 구현'],c:['Pandas','NumPy'],i:'clean'},
@@ -401,181 +251,67 @@ const PJ=[
  {n:'Drewary',w:['#f15f45','#111'],k:['#f15f45','#f6a81c','#4aa88e'],d:'"일기와 함께 나를 그려간다" 일기를 쓰면 AI가 그림과 한주만화를 그려주는 일기 서비스 <span class="guess">추측</span>',r:'<b>팀 프로젝트 · 백엔드 담당</b><br>백엔드 API와 맞닿는 화면은 직접 구현했습니다.',s:['React + Vite','Tailwind CSS v4','Redux Toolkit','Supabase'],p:DW},
  {n:'4IR',w:['#0b5fff','#fff'],sub:'포에어',k:['#ffe600','#fff'],d:'공공데이터 API로 국내 공항의 기상, 운항, 예상 여객 정보를 모아 이용 조건에 맞춘 안내와 분석 결과를 보여주는 공항 통합 정보 서비스',r:'<b>2026.11 · 약 1개월 · 4인 팀</b><br>데이터 엔지니어링 · 백엔드 · 프론트엔드 · AI 모델 개발',s:['Python','Streamlit','Pandas','NumPy','Scikit-learn','Altair','REST API','CSV · JSON'],p:FIR},
  {n:'ODYSSEY',w:['#0e6f7a','#fff'],sub:'어딧세이',k:['#ff7a45','#7fd6de'],d:'국내외 여행지 정보, 실시간 인기 여행지, 여행 후기와 커뮤니티 정보를 제공하는 여행 정보 플랫폼',r:'<b>약 3주 · 4인 팀 · 프론트엔드 담당</b><br>메인 홈페이지와 여행지 목록 페이지 구현',s:['HTML5','CSS3','JavaScript','Python Flask','Jinja2'],p:ODY}];
-let P=DW;
-$('ptabs').innerHTML=PJ.map((x,i)=>`<button role="tab" data-j="${i}" aria-selected="${!i}">${x.n}</button>`).join('');
-const showJ=j=>{const x=PJ[j];P=x.p;const sec=$('projects'),wm=$('wm');
- sec.style.setProperty('--pbg',x.w[0]);sec.style.setProperty('--pink',x.w[1]);
- wm.textContent=x.n;window.p3show&&window.p3show(j);wm.classList.remove('sw');void wm.offsetWidth;wm.classList.add('sw');
- $('phead').innerHTML=`<h2 class="dw">${x.n}${x.sub?`<small>${x.sub}</small>`:''}<span>${x.k.map(c=>`<i style="background:${c}"></i>`).join('')}</span></h2><p class="pdesc">${x.d}</p><p class="role">${x.r}</p>${x.s.length?`<div class="chips">${x.s.map(t=>`<span>${t}</span>`).join('')}</div>`:''}`;
- $('plist').innerHTML=P.map((p,i)=>`<button role="tab" data-p="${i}" aria-selected="${!i}"><i></i><span>${p.t}</span></button>`).join('');
- $('ptabs').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-selected',i==j));
- showP(0)};
-$('ptabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showJ(+b.dataset.j)});
-const showP=i=>{const p=P[i],d=$('detail');
- d.innerHTML=`<div class="fig">${I[p.i]}</div><div class="body"><div class="meta">${p.m}</div><h3>${p.t}</h3><ul>${p.r.map(x=>`<li>${x}</li>`).join('')}</ul><div class="chips">${(p.c||[]).map(x=>x[0]=='#'?`<span style="background:${x};color:#111;border-color:${x}">${x}</span>`:`<span>${x}</span>`).join('')}</div></div>`;
- d.classList.remove('swap');void d.offsetWidth;d.classList.add('swap');
- $('plist').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-selected',j==i))};
-showJ(0);
-$('plist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;showP(+b.dataset.p);if(innerWidth<=900)$('detail').scrollIntoView({behavior:smooth(),block:'start'})});
-
 const S=[
  {g:'프론트엔드',l:[['HTML · CSS · JS',75,1],['React + Vite',70],['Tailwind CSS',70],['Redux Toolkit',55],['Streamlit',70]]},
  {g:'데이터 · AI',l:[['Python',75],['Pandas · NumPy',70],['Scikit-learn',60],['Altair',55]]},
  {g:'백엔드 · 연동',l:[['REST API',65],['Flask · Jinja2',55],['Supabase',60],['CSV · JSON',70]]}];
-$('sk').innerHTML=S.map(s=>`<div><h3>${s.g}</h3>${s.l.map(([n,v,h])=>`<div class="row"><span>${n}</span><div class="bar"><i class="${h?'hi':''}" style="--w:${v}%"></i></div></div>`).join('')}</div>`).join('');
-
 const C=[['이메일','shinple0309@gmail.com'],['깃허브','github.com/shin2ryu','https://github.com/shin2ryu'],['블로그','입력 필요 (선택)'],['전화','입력 필요 (선택)']];
-$('cl').innerHTML=C.map(([k,v,u],i)=>`<div><small>${k}</small><span id="c${i}">${u?`<a href="${u}" target="_blank" rel="noopener">${v}</a>`:v}</span><button type="button" data-c="${i}">복사</button></div>`).join('');
-$('cl').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+
+// projects
+$('pjs').innerHTML=PJ.map((x,j)=>`<section class="pj pad" id="p${j}" data-c="${x.w[0]}" data-s="p${j}" style="--t:${x.w[1]}"><div class="in">
+ <div class="pin"><div class="sub">${x.sub||'최근 프로젝트'}</div><h3 class="wd">${x.n}</h3><p class="d">${x.d}</p><p class="r">${x.r}</p><div class="chips">${x.s.map(t=>`<span>${t}</span>`).join('')}</div><div class="mdl" data-m="${j}"></div></div>
+ <div class="tasks">${x.p.map(p=>`<article class="tk"><div class="fig">${I[p.i]}</div><div class="b"><div class="m">${p.m}</div><h4>${p.t}</h4><ul>${p.r.map(r=>`<li>${r}</li>`).join('')}</ul>${(p.c||[]).length?`<div class="chips">${p.c.map(c=>c[0]=='#'?`<span style="background:${c};border-color:${c}">${c}</span>`:`<span>${c}</span>`).join('')}</div>`:''}</div></article>`).join('')}</div>
+</div></section>`).join('');
+$('sk').innerHTML=S.map(s=>`<div><h3>${s.g}</h3>${s.l.map(([n,v])=>`<div class="row"><span>${n}</span><div class="bar"><i style="--w:${v}%"></i></div></div>`).join('')}</div>`).join('');
+$('cl').innerHTML=C.slice(1).map(([k,v,u],i)=>`<div><small>${k}</small><span id="c${i}">${u?`<a href="${u}" target="_blank" rel="noopener">${v}</a>`:v}</span><button type="button" data-c="${i}">복사</button></div>`).join('');
+document.querySelector('.ct').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
  try{await navigator.clipboard.writeText($('c'+b.dataset.c).textContent);b.textContent='복사됨'}catch(_){b.textContent='복사 안 됨'}
  setTimeout(()=>b.textContent='복사',1500)});
 
-let cur=-1;
-const smooth=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
-const go=i=>{i=Math.max(0,Math.min(ST.length-1,i));track.scrollTo({left:i*track.clientWidth,behavior:smooth()})};
-const mark=i=>{if(i===cur)return;cur=i;
- stages.forEach((s,j)=>s.classList.toggle('on',j===i));
- rb.forEach((b,j)=>{b.classList.toggle('on',j===i);b.classList.toggle('done',j<i);b.setAttribute('aria-current',j===i?'step':'false')});
- $('fill').style.width=`calc(${i/(ST.length-1)*100}% - ${i/(ST.length-1)*24}px)`;
- $('count').textContent=`${i+1} / ${ST.length}`;$('lbl').textContent=ST[i][0]+' · '+ST[i][1];
- $('prev').disabled=i===0;$('next').disabled=i===ST.length-1;
- history.replaceState(null,'','#'+ST[i][2])};
-const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let sr=0;const turn=()=>{sr=0;const cw=track.clientWidth;stages.forEach((st,i)=>{const o=Math.max(-1,Math.min(1,(i*cw-track.scrollLeft)/cw)),el=st.firstElementChild;
- if(Math.abs(o)<.002){el.style.transform='';el.style.opacity='';return}
- el.style.transformOrigin=o>0?'0% 50%':'100% 50%';el.style.transform=`rotateY(${o*-32}deg) translateZ(${-Math.abs(o)*220}px)`;el.style.opacity=1-Math.abs(o)*.6})};
-if(!RM)track.addEventListener('scroll',()=>{if(!sr)sr=requestAnimationFrame(turn)},{passive:true});
-let tm;track.addEventListener('scroll',()=>{clearTimeout(tm);tm=setTimeout(()=>mark(Math.round(track.scrollLeft/track.clientWidth)),60)});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(+b.dataset.go)});
-$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
-addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;
- if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(cur+1)}
- else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1)}
- else if(e.key==='Home'){go(0)}else if(e.key==='End'){go(ST.length-1)}});
-let lock=0;
-track.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
- const s=stages[cur],dn=e.deltaY>0;
- if(s.scrollHeight>s.clientHeight+2){const atEnd=dn?s.scrollTop+s.clientHeight>=s.scrollHeight-2:s.scrollTop<=0;if(!atEnd)return}
- e.preventDefault();if(lock||Math.abs(e.deltaY)<8)return;lock=1;setTimeout(()=>lock=0,750);go(cur+(dn?1:-1))},{passive:false});
-const ro=new ResizeObserver(()=>{if(cur>=0)track.scrollLeft=cur*track.clientWidth});ro.observe(track);
-const fromHash=()=>{const i=ST.findIndex(s=>'#'+s[2]===location.hash);return i<0?0:i};
-addEventListener('hashchange',()=>go(fromHash()));
-const h=fromHash();track.scrollLeft=h*track.clientWidth;mark(h);
+// reveal
+const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');rio.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv,.tk,.sk').forEach(el=>RM?el.classList.add('on'):rio.observe(el));
 
-// particle name
-const h1=document.querySelector('.intro h1');
-if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&h1){
- const cv=document.createElement('canvas'),cx=cv.getContext('2d');h1.appendChild(cv);
- let stp=3,pts=[],W=0,H=0,dpr=1,mx=-999,my=-999,raf=0,col='#111';
- const build=()=>{
-  const r=h1.getBoundingClientRect();if(!r.width)return;
-  col=getComputedStyle(document.body).color;h1.classList.add('px');
-  dpr=Math.min(2,devicePixelRatio||1);W=Math.ceil(r.width+40);H=Math.ceil(r.height+40);
-  cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';
-  const o=document.createElement('canvas');o.width=W;o.height=H;const c=o.getContext('2d');
-  const cs=getComputedStyle(h1);c.font=`${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;try{c.letterSpacing=cs.letterSpacing}catch(_){}c.textBaseline='alphabetic';c.fillStyle='#000';
-  const m=c.measureText('신정욱');c.fillText('신정욱',20,20+(r.height+m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2);
-  const d=c.getImageData(0,0,W,H).data,step=Math.max(3,Math.round(parseFloat(cs.fontSize)/30)),old=pts;stp=step;pts=[];
-  for(let y=0;y<H;y+=step)for(let x=0;x<W;x+=step)if(d[(y*W+x)*4+3]>128){
-   const q=old[pts.length];pts.push({tx:x,ty:y,x:q?q.x:Math.random()*W,y:q?q.y:H+Math.random()*H*.6,vx:0,vy:0,y2:Math.random()<.06})}
-  if(!raf)tick()};
- const tick=()=>{cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);let moving=0;
-  const sz=stp*.86;
-  for(const p of pts){let ax=(p.tx-p.x)*.06,ay=(p.ty-p.y)*.06;const dx=p.x-mx,dy=p.y-my,dd=dx*dx+dy*dy;
-   if(dd<3600){const f=(3600-dd)/3600*6;const l=Math.sqrt(dd)||1;ax+=dx/l*f;ay+=dy/l*f}
-   p.vx=(p.vx+ax)*.78;p.vy=(p.vy+ay)*.78;p.x+=p.vx;p.y+=p.vy;if(Math.abs(p.vx)+Math.abs(p.vy)>.05)moving=1;
-   cx.fillStyle=p.y2?'#ff6a3d':col;cx.fillRect(p.x-sz/2,p.y-sz/2,sz,sz)}
-  raf=moving?requestAnimationFrame(tick):0};
- const wake=()=>{col=getComputedStyle(document.body).color;if(!raf)raf=requestAnimationFrame(tick)};
- addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;wake()});
- addEventListener('pointerleave',()=>{mx=my=-999;wake()});
- const hro=new ResizeObserver(()=>build());
- document.fonts.ready.then(()=>{build();hro.observe(h1)});
- matchMedia('(prefers-color-scheme:dark)').addEventListener('change',wake);
-}
+// scenes
+const secs=[...document.querySelectorAll('[data-s]')];
+let scene='hero',sceneEl=secs[0];
+const pick=()=>{const c=innerHeight*.5;for(const s of secs){const r=s.getBoundingClientRect();if(r.top<=c&&r.bottom>c){sceneEl=s;scene=s.dataset.s;return}}};
+const prog=()=>{const h=document.documentElement.scrollHeight-innerHeight;$('bar').style.width=(h>0?scrollY/h*100:0)+'%'};
+addEventListener('scroll',()=>{pick();prog()},{passive:true});pick();prog();
+const bgEl=document.documentElement;const fb=()=>{bgEl.style.background=sceneEl.dataset.c};
+if(!window.THREE){addEventListener('scroll',fb,{passive:true});fb()}
 
-// card tilt
-if(!RM&&matchMedia('(hover:hover)').matches){const d=$('detail');
- d.addEventListener('pointermove',e=>{const r=d.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-  d.classList.add('tilt');d.style.transform=`perspective(1000px) rotateX(${-y*8}deg) rotateY(${x*10}deg) translateZ(10px)`;
-  d.style.boxShadow=`${12-x*14}px ${12-y*14}px 0 color-mix(in srgb,var(--pink) 85%,transparent)`});
- d.addEventListener('pointerleave',()=>{d.classList.remove('tilt');d.style.transform='';d.style.boxShadow=''})}
-
-// 3D pipeline model
-if(window.THREE&&!RM){try{
- const T=THREE,cv=$('g3'),plan=$('plan');
- const R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(2,devicePixelRatio||1));
- const S=new T.Scene(),cam=new T.PerspectiveCamera(30,640/420,.1,100);cam.position.set(0,5.2,15);cam.lookAt(0,.2,0);
- S.add(new T.HemisphereLight(0xffffff,0x9a9a96,.95));const dl=new T.DirectionalLight(0xffffff,.6);dl.position.set(-4,8,6);S.add(dl);
- const G=new T.Group();S.add(G);
- const ink=()=>new T.Color(getComputedStyle(document.body).color),paper=()=>new T.Color(getComputedStyle(document.body).backgroundColor);
- const lineM=new T.LineBasicMaterial({color:ink()}),paperM=new T.MeshLambertMaterial({color:paper()}),yM=new T.MeshLambertMaterial({color:0xff6a3d}),inkM=new T.MeshLambertMaterial({color:ink()});
- const solid=(geo,m,x,y,z,parent=G)=>{const ms=new T.Mesh(geo,m);ms.position.set(x,y,z);ms.add(new T.LineSegments(new T.EdgesGeometry(geo,25),lineM));parent.add(ms);return ms};
- // shadow plate
- const sh=new T.Mesh(new T.PlaneGeometry(14,5.2),new T.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.07}));sh.rotation.x=-Math.PI/2;sh.position.y=-1.62;G.add(sh);
- // data: stacked discs
- const D=new T.Group();D.position.set(-4.6,0,0);G.add(D);
- for(let i=0;i<3;i++)solid(new T.CylinderGeometry(1.1,1.1,.82,40),i==2?yM:paperM,0,-1.15+i*.95,0,D);
- // model: 3 layers of nodes
- const M=new T.Group();G.add(M);const L=[[-1.1,4],[0,5],[1.1,3]],nodes=[];
- L.forEach(([x,n],li)=>{for(let k=0;k<n;k++){const y=(k-(n-1)/2)*.62,z=((k%2)?.35:-.35);const sp=new T.Mesh(new T.SphereGeometry(.17,20,14),li==2&&k==1?yM:inkM);sp.position.set(x,y,z);M.add(sp);nodes.push([li,sp.position.clone()])}});
- const lp=[];nodes.forEach(([a,pa])=>nodes.forEach(([b,pb])=>{if(b==a+1)lp.push(pa,pb)}));
- M.add(new T.LineSegments(new T.BufferGeometry().setFromPoints(lp),new T.LineBasicMaterial({color:ink(),transparent:true,opacity:.35})));
- solid(new T.BoxGeometry(3.2,3.6,1.6),new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0,depthWrite:false}),0,0,0,M);
- // service: screen
- const V=new T.Group();V.position.set(4.6,0,0);V.rotation.y=-.35;G.add(V);
- solid(new T.BoxGeometry(2.6,2,.16),paperM,0,.15,0,V);solid(new T.BoxGeometry(.18,.8,.18),paperM,0,-1.15,0,V);solid(new T.BoxGeometry(1.1,.1,.6),paperM,0,-1.55,0,V);
- [[.35,0],[.7,0],[1.05,1],[.55,0]].forEach(([h,y],i)=>{const b=solid(new T.BoxGeometry(.32,h,.14),y?yM:inkM,-.75+i*.5,-.55+h/2,.12,V)});
- solid(new T.BoxGeometry(1.4,.12,.1),inkM,-.4,.85,.1,V);
- // packets along path
- const path=new T.CatmullRomCurve3([new T.Vector3(-4.6,1.4,0),new T.Vector3(-2.6,1.2,.6),new T.Vector3(-1.2,0,0),new T.Vector3(0,.3,-.4),new T.Vector3(1.2,0,0),new T.Vector3(2.8,.8,.5),new T.Vector3(4.2,.4,.3)]);
- const pg=new T.BoxGeometry(.2,.2,.2),pk=[];
- for(let i=0;i<14;i++){const m=new T.Mesh(pg,i%5==0?yM:inkM);m.userData.t=i/14;G.add(m);pk.push(m)}
- const tube=new T.Line(new T.BufferGeometry().setFromPoints(path.getPoints(80)),new T.LineDashedMaterial({color:ink(),dashSize:.15,gapSize:.12,transparent:true,opacity:.5}));tube.computeLineDistances();G.add(tube);
- // labels
- const anchors=[[D,-1.9],[M,-2.2],[V,-1.95]],lbs=[0,1,2].map(i=>$('lb'+i)),v=new T.Vector3();
- // interaction
- let tx=0,ty=0,rx=0,ry=0,drag=null,spin=0;
- plan.addEventListener('pointermove',e=>{const r=plan.getBoundingClientRect();if(drag){spin+=(e.clientX-drag)*.01;drag=e.clientX}else{tx=((e.clientX-r.left)/r.width-.5)*.6;ty=((e.clientY-r.top)/r.height-.5)*.3}});
- plan.addEventListener('pointerdown',e=>{drag=e.clientX;cv.style.cursor='grabbing'});
- addEventListener('pointerup',()=>{drag=null;cv.style.cursor=''});
- plan.addEventListener('pointerleave',()=>{tx=ty=0});
- const size=()=>{const w=plan.clientWidth-(parseFloat(getComputedStyle(plan).paddingLeft)*2),h=w*420/640;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
- const pro=new ResizeObserver(size);pro.observe(plan);
- const recolor=()=>{const c=ink();lineM.color=c;inkM.color=c;tube.material.color=c;M.children.forEach(o=>{if(o.isLineSegments&&o.material.opacity<1)o.material.color=c});paperM.color=paper()};
- new MutationObserver(recolor).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
- matchMedia('(prefers-color-scheme:dark)').addEventListener('change',recolor);
- let t0=performance.now(),vis=true;
- const io=new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)requestAnimationFrame(loop)});io.observe(plan);
- const loop=now=>{if(!vis)return;const dt=Math.max(0,Math.min(.05,(now-t0)/1000));t0=now;
-  rx+=(ty-rx)*.06;ry+=(tx+spin-ry)*.06;spin*=.985;
-  G.rotation.set(rx+.05,ry+Math.sin(now/4000)*.12,0);
-  M.rotation.y+=dt*.5;D.position.y=Math.sin(now/900)*.08;V.position.y=Math.sin(now/900+2)*.08;
-  pk.forEach(m=>{m.userData.t=(m.userData.t+dt*.07)%1;m.position.copy(path.getPointAt(Math.min(1,Math.max(0,m.userData.t))));m.rotation.x+=dt*2;m.rotation.y+=dt*1.5;const e=Math.min(1,m.userData.t*12,(1-m.userData.t)*12);m.scale.setScalar(e)});
-  R.render(S,cam);
-  const w=cv.clientWidth,h=cv.clientHeight,off=cv.offsetLeft,ot=cv.offsetTop;
-  anchors.forEach(([o,dy],i)=>{v.set(0,dy,0);o.localToWorld(v);v.project(cam);lbs[i].style.left=off+(v.x+1)/2*w+'px';lbs[i].style.top=ot+(1-v.y)/2*h+'px'});
-  requestAnimationFrame(loop)};
- size();plan.classList.add('is3d');requestAnimationFrame(loop);
-}catch(err){$('plan').classList.remove('is3d')}}
-
-// per-project 3D models
-if(window.THREE&&!RM){try{
- const T=THREE,cv=$('p3'),sec=$('projects');
- const R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(2,devicePixelRatio||1));
- const S=new T.Scene(),cam=new T.PerspectiveCamera(32,1,.1,100);cam.position.set(0,2.6,10);cam.lookAt(0,0,0);
- S.add(new T.HemisphereLight(0xffffff,0x8a8a86,1));const dl=new T.DirectionalLight(0xffffff,.55);dl.position.set(-5,8,6);S.add(dl);
+// 3D
+if(window.THREE){try{
+ const T=THREE,cv=$('gl');
+ const R=new T.WebGLRenderer({canvas:cv,antialias:true});R.setPixelRatio(Math.min(2,devicePixelRatio||1));
+ const S3=new T.Scene(),cam=new T.PerspectiveCamera(35,1,.1,100);cam.position.set(0,0,14);
+ S3.add(new T.HemisphereLight(0xffffff,0x8a8a86,.9));const dl=new T.DirectionalLight(0xffffff,.8);dl.position.set(-5,8,6);S3.add(dl);
+ // chrome look via matcap (works on every GPU)
+ const mc=document.createElement('canvas');mc.width=mc.height=256;const g2=mc.getContext('2d');
+ let gr=g2.createLinearGradient(0,0,0,256);[[0,'#ffffff'],[.18,'#c9d3ff'],[.36,'#3a4a8a'],[.5,'#0b0d18'],[.56,'#5c6378'],[.7,'#e9ecf2'],[.84,'#8a93a8'],[1,'#ffffff']].forEach(([o,c])=>gr.addColorStop(o,c));
+ g2.fillStyle=gr;g2.fillRect(0,0,256,256);
+ const rg=g2.createRadialGradient(92,80,4,92,80,70);rg.addColorStop(0,'rgba(255,255,255,1)');rg.addColorStop(1,'rgba(255,255,255,0)');g2.fillStyle=rg;g2.fillRect(0,0,256,256);
+ g2.globalCompositeOperation='destination-in';g2.beginPath();g2.arc(128,128,128,0,7);g2.fill();
+ const mt=new T.CanvasTexture(mc);
+ const chrome=new T.MeshMatcapMaterial({matcap:mt});
+ // monogram: chrome S tube + ring
+ const SG=new T.Group();S3.add(SG);
+ const sc=new T.CatmullRomCurve3([[1.2,1.9],[0,2.35],[-1.25,1.75],[-1.05,.55],[0,0],[1.05,-.55],[1.25,-1.75],[0,-2.35],[-1.2,-1.9]].map(([x,y])=>new T.Vector3(x,y,0)));
+ SG.add(new T.Mesh(new T.TubeGeometry(sc,160,.48,32,false),chrome));
+ [[1.2,1.9],[-1.2,-1.9]].forEach(([x,y])=>{const c=new T.Mesh(new T.SphereGeometry(.48,32,20),chrome);c.position.set(x,y,0);SG.add(c)});
+ const ring=new T.Mesh(new T.TorusGeometry(3.6,.03,12,160),chrome);SG.add(ring);
+ // project models
  const lm=new T.LineBasicMaterial({color:0x111111}),W=new T.MeshLambertMaterial({color:0xffffff}),K=new T.MeshLambertMaterial({color:0x111111});
  const mat=c=>new T.MeshLambertMaterial({color:c});
  const add=(par,geo,m,x=0,y=0,z=0,edge=true)=>{const ms=new T.Mesh(geo,m);ms.position.set(x,y,z);if(edge)ms.add(new T.LineSegments(new T.EdgesGeometry(geo,30),lm));par.add(ms);return ms};
  const models=[];
- // Drewary: palette D + paint + brush
- {const g=new T.Group(),sh=new T.Shape();sh.moveTo(-1.6,-1.7);sh.lineTo(-.2,-1.7);sh.absarc(-.2,0,1.7,-Math.PI/2,Math.PI/2,false);sh.lineTo(-1.6,1.7);sh.lineTo(-1.6,-1.7);
-  const h=new T.Path();h.absarc(-.85,-.85,.34,0,Math.PI*2,true);sh.holes.push(h);
-  const pal=add(g,new T.ExtrudeGeometry(sh,{depth:.28,bevelEnabled:true,bevelSize:.06,bevelThickness:.06,bevelSegments:2,curveSegments:40}),W);pal.rotation.x=-.25;
-  [[-.6,.75,0xf15f45],[.45,.45,0xf6a81c],[.45,-.6,0x4aa88e]].forEach(([x,y,c])=>{const b=add(pal,new T.SphereGeometry(.36,24,16),mat(c),x,y,.32,false);b.scale.z=.45});
-  const br=new T.Group();add(br,new T.CylinderGeometry(.09,.12,2.6,16),K,0,0,0,false);add(br,new T.CylinderGeometry(.14,.14,.36,16),mat(0xcfcfcf),0,-1.45,0);add(br,new T.ConeGeometry(.14,.5,16),mat(0xf15f45),0,-1.88,0,false);
-  br.position.set(1.7,.6,.9);br.rotation.z=.7;br.rotation.x=.3;g.add(br);g.userData.spin=(g,t)=>{g.rotation.y=Math.sin(t*.6)*.5;br.rotation.z=.7+Math.sin(t*2)*.08};g.userData.s=.72;models.push(g)}
+ // Drewary: 3D wordmark traced from the logo
+ {const g=new T.Group(),LG=LOGO;
+  const shp=([o,hs])=>{const sh=new T.Shape(o.map(([x,y])=>new T.Vector2(x,y)));hs.forEach(h=>sh.holes.push(new T.Path(h.map(([x,y])=>new T.Vector2(x,y)))));return sh};
+  const ex=(k,col,d)=>{const geo=new T.ExtrudeGeometry(LG[k].map(shp),{depth:d,bevelEnabled:true,bevelSize:.025,bevelThickness:.03,bevelSegments:3,curveSegments:6});geo.translate(0,0,-d/2);const m=new T.Mesh(geo,new T.MeshLambertMaterial({color:col}));g.add(m);return m};
+  ex('p',0x2d1a78,.32);const st=[ex('r',0xf15f45,.26),ex('y',0xf6a81c,.26),ex('g',0x4aa88e,.26)];
+  g.userData.spin=(g,t)=>{g.rotation.y=Math.sin(t*.7)*.45;g.rotation.x=Math.sin(t*.5)*.08;st.forEach((m,i)=>{m.position.z=.12+Math.sin(t*2.2+i*.9)*.12})};g.userData.s=1;models.push(g)}
  // 4IR: control tower + orbiting plane
  {const g=new T.Group();add(g,new T.CylinderGeometry(2.4,2.4,.12,48),W,0,-1.9,0);
   add(g,new T.CylinderGeometry(.32,.5,2.6,20),W,0,-.55,0);add(g,new T.CylinderGeometry(.75,.6,.55,8),mat(0x0b5fff),0,.95,0);add(g,new T.CylinderGeometry(.85,.85,.1,8),K,0,1.27,0,false);add(g,new T.CylinderGeometry(.04,.04,.6,6),K,0,1.6,0,false);
@@ -598,21 +334,38 @@ if(window.THREE&&!RM){try{
   add(g,new T.CylinderGeometry(.06,.06,1,10),K,0,-2.05,0,false);add(g,new T.CylinderGeometry(.8,.9,.14,32),W,0,-2.55,0);
   const tr=new T.TorusGeometry(1.95,.025,6,90),tm=new T.Mesh(tr,K);tm.rotation.x=Math.PI/2.4;g.add(tm);
   g.rotation.z=-.3;g.userData.spin=(g,t)=>{gl.rotation.y=t*.4};models.push(g)}
- models.forEach(m=>{m.visible=false;S.add(m)});
- let cur=0,born=0,mx=0,my=0,vis=false,t0=performance.now();
- window.p3show=j=>{cur=j;born=performance.now();models.forEach((m,i)=>m.visible=i==j);cv.classList.add('on')};
- sec.addEventListener('pointermove',e=>{const r=sec.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5});
- const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.position.z=w/h<1.2?12:10;cam.updateProjectionMatrix()};
- new ResizeObserver(size).observe(cv);
- const io=new IntersectionObserver(es=>{vis=es.some(e=>e.isIntersecting);if(vis)requestAnimationFrame(loop)},{root:track,threshold:.05});io.observe(sec);
- const loop=now=>{if(!vis)return;const t=now/1000,m=models[cur],a=Math.min(1,Math.max(0,(now-born)/900)),e=1-(1-a)**3;
-  m.userData.spin(m,t);m.scale.setScalar((.2+.8*e)*(m.userData.s||1));m.rotation.y+= (1-e)*-3.2;m.rotation.x=my*.25;m.position.x=mx*.5;
-  R.render(S,cam);requestAnimationFrame(loop)};
- window.p3show(0);size();
-}catch(err){$('p3').classList.remove('on')}}
 
-// glow follows pointer
-addEventListener('pointermove',e=>{document.documentElement.style.setProperty('--mx',e.clientX+'px');document.documentElement.style.setProperty('--my',e.clientY+'px')},{passive:true});
+ const MG=new T.Group();S3.add(MG);models.forEach(m=>{m.visible=false;MG.add(m)});
+ // targets per scene: [x,y,scale] for S; model on/off
+ const v3=new T.Vector3();
+ const worldAt=(px,py,z=0)=>{v3.set(px*2-1,-(py*2-1),.5).unproject(cam);v3.sub(cam.position).normalize();const d=(z-cam.position.z)/v3.z;return cam.position.clone().add(v3.multiplyScalar(d))};
+ let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+ const size=()=>{R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.position.z=cam.aspect<.8?19:14;cam.updateProjectionMatrix()};
+ addEventListener('resize',size);size();
+ const col=new T.Color(sceneEl.dataset.c),tgt=new T.Color();
+ let sS=1,sx=0,sy=0,mS=0,cur=-1,born=0,t0=performance.now();
+ const loop=now=>{const t=now/1000,dt=Math.max(0,Math.min(.05,(now-t0)/1000));t0=now;
+  tgt.set(sceneEl.dataset.c);col.lerp(tgt,.06);R.setClearColor(col,1);
+  const narrow=innerWidth<900;
+  let ts=1,tx=0,ty=0,pj=-1;
+  if(scene=='hero'){ts=narrow?.8:1;tx=0;ty=narrow?.25:0}
+  else if(scene=='about'){ts=narrow?.9:1.35;tx=0;ty=0}
+  else if(scene=='skills'){ts=.55;const p=worldAt(narrow?.82:.12,.78);tx=p.x;ty=p.y}
+  else if(scene=='edu'){ts=.45;const p=worldAt(.86,.22);tx=p.x;ty=p.y}
+  else if(scene=='contact'){ts=narrow?.45:.6;const p=worldAt(narrow?.8:.85,narrow?.16:.3);tx=p.x;ty=p.y}
+  else if(scene[0]=='p'){ts=0;pj=+scene[1]}
+  sS+=(ts-sS)*.07;sx+=(tx-sx)*.07;sy+=(ty-sy)*.07;
+  SG.scale.setScalar(Math.max(.001,sS));SG.position.set(sx+mx*.6,sy-my*.4,0);
+  SG.rotation.y=t*.45+mx*.8+scrollY*.002;SG.rotation.x=Math.sin(t*.6)*.12+my*.4;ring.rotation.x=Math.PI/2+Math.sin(t*.4)*.4;ring.rotation.y=t*.3;
+  SG.visible=sS>.01;
+  if(pj!=cur){cur=pj;born=now;models.forEach((m,i)=>m.visible=i==pj)}
+  if(pj>=0){const m=models[pj],slot=sceneEl.querySelector('.mdl'),r=slot.getBoundingClientRect();
+   const cx=(r.left+r.width/2)/innerWidth,cy=narrow?(r.top+r.height/2)/innerHeight:Math.min(.8,Math.max(.25,(r.top+r.height/2)/innerHeight));MG.visible=!narrow||(r.bottom>0&&r.top<innerHeight);
+   const p=worldAt(cx,cy);const e=1-(1-Math.min(1,(now-born)/900))**3;
+   m.userData.spin(m,t);MG.position.copy(p);MG.scale.setScalar((narrow?.5:.72)*(.2+.8*e)*(m.userData.s||1));MG.rotation.y=(1-e)*-3+mx*.4;MG.rotation.x=my*.25}
+  R.render(S3,cam);requestAnimationFrame(loop)};
+ requestAnimationFrame(loop);
+}catch(err){console.log(err);$('gl').style.display='none';addEventListener('scroll',fb,{passive:true});fb()}}
 }
 </script>
 </body>
